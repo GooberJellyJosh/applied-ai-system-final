@@ -1,5 +1,7 @@
 # PawPal+ Project Reflection
 
+**Author:** Joshua Lookshin (z23411056)
+
 ## 1. System Design
 
 **Core user actions**

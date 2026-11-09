@@ -1,5 +1,7 @@
 # PawPal+
 
+**Author:** Joshua Lookshin (z23411056)
+
 PawPal+ is a pet care planner I built in Python. It keeps track of each pet's walks, meals, meds, and appointments, sorts them into a daily schedule, warns about time conflicts, and automatically repeats daily and weekly tasks.
 
 ## Setup
