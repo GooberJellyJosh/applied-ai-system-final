@@ -141,15 +141,18 @@ def test_file_logging_writes_records_and_does_not_duplicate_handlers(tmp_path):
     log_path = tmp_path / "logs" / "advisor.log"
     logger = configure_file_logging(log_path)
     configure_file_logging(log_path)  # a second call must not add a second handler
-    try:
-        logger.info("request accepted")
-        file_handlers = [handler for handler in logger.handlers if isinstance(handler, logging.FileHandler)]
-        assert len(file_handlers) == 1
-        file_handlers[0].flush()
-        assert log_path.read_text().count("request accepted") == 1
-    finally:
-        # Detach the handler so later tests do not write to this temporary file.
-        for handler in list(logger.handlers):
-            if isinstance(handler, logging.FileHandler):
-                handler.close()
-                logger.removeHandler(handler)
+    logger.info("request accepted")
+    file_handlers = [handler for handler in logger.handlers if isinstance(handler, logging.FileHandler)]
+    assert len(file_handlers) == 1
+    file_handlers[0].flush()
+    assert log_path.read_text().count("request accepted") == 1
+
+
+def test_log_path_can_be_set_with_an_environment_variable(tmp_path, monkeypatch):
+    log_path = tmp_path / "from_environment.log"
+    monkeypatch.setenv("PAWPAL_LOG_FILE", str(log_path))
+    logger = configure_file_logging()
+    logger.info("written through the environment variable")
+    for handler in logger.handlers:
+        handler.flush()
+    assert "written through the environment variable" in log_path.read_text()
