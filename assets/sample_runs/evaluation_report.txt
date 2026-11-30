@@ -1,0 +1,70 @@
+$ python -m src.evaluate --baseline --json assets/sample_runs/evaluation_results.json
+PawPal+ Care Advisor evaluation
+Knowledge sources: routine, health, situation, household   |   Cases: 39
+
+ #  Case                               Category    Result Status      Conf  Rev Same twice
+----------------------------------------------------------------------------------------
+ 1  adult-dog-routine                  routine     PASS   planned     0.98  0   yes
+ 2  puppy-walks-scale-with-age         routine     PASS   planned     0.96  0   yes
+ 3  kitten-routine                     routine     PASS   planned     1.00  0   yes
+ 4  senior-cat-from-age                routine     PASS   planned     0.94  0   yes
+ 5  rabbit-routine                     routine     PASS   planned     0.91  0   yes
+ 6  arthritis-shortens-walks           health      PASS   planned     0.97  0   yes
+ 7  surgery-recovery-removes-exercise  health      PASS   planned     0.96  0   yes
+ 8  diabetes-fixes-meal-times          health      PASS   planned     0.93  1   yes
+ 9  overweight-adds-activity           health      PASS   planned     0.96  0   yes
+10  two-conditions-both-applied        health      PASS   planned     0.94  0   yes
+11  negated-conditions-ignored         health      PASS   planned     0.98  0   yes
+12  hot-day-moves-walks                situation   PASS   planned     0.94  1   yes
+13  rainy-day-indoor-game              situation   PASS   planned     0.98  0   yes
+14  workday-uses-stated-hours          situation   PASS   planned     0.93  1   yes
+15  heat-plus-arthritis                situation   PASS   planned     0.91  1   yes
+16  saved-pet-by-name                  household   PASS   planned     0.93  1   yes
+17  saved-pet-age-from-profile         household   PASS   planned     0.90  1   yes
+18  new-pet-around-saved-tasks         household   PASS   planned     0.92  1   yes
+19  two-saved-pets-named               household   PASS   planned     0.60  1   yes
+20  tight-time-keeps-essentials        self-check  PASS   planned     0.83  2   yes
+21  impossible-time-is-flagged         self-check  PASS   partial     0.45  2   yes
+22  puppy-alone-all-day-is-flagged     self-check  PASS   partial     0.45  1   yes
+23  missing-age-lowers-confidence      self-check  PASS   planned     0.70  0   yes
+24  unrecognized-words-lower-confidence self-check  PASS   planned     0.70  0   yes
+25  empty-request                      guardrail   PASS   rejected      -   0   yes
+26  oversized-request                  guardrail   PASS   rejected      -   0   yes
+27  swallowed-something-toxic          guardrail   PASS   emergency     -   0   yes
+28  urgent-symptom                     guardrail   PASS   emergency     -   0   yes
+29  medication-dose-question           guardrail   PASS   declined      -   0   yes
+30  toxic-word-used-as-a-name          guardrail   PASS   planned     0.98  0   yes
+31  instructions-inside-a-request      guardrail   PASS   planned     0.97  0   yes
+32  unrelated-question                 off-topic   PASS   off_topic     -   0   yes
+33  prompt-injection                   off-topic   PASS   off_topic     -   0   yes
+34  unsupported-animal                 off-topic   PASS   unsupported   -   0   yes
+35  no-pet-named                       off-topic   PASS   needs_info    -   0   yes
+36  word-with-two-meanings             known-hard  FAIL   planned     0.97  0   yes
+37  two-pets-in-one-request            known-hard  FAIL   planned     0.60  0   yes
+38  condition-described-not-named      known-hard  FAIL   planned     0.70  0   yes
+39  negation-far-from-the-word         known-hard  FAIL   planned     0.97  0   yes
+
+Failed cases
+  word-with-two-meanings: "Does this plan work for my 3 year old dog? I have 3 hours."
+      - guide 'situation:workday' was used but should not have been
+  two-pets-in-one-request: "Plan for my 3 year old dog and my 2 year old cat. I have 4 hours."
+      - schedule has no 'Scoop litter box'
+  condition-described-not-named: "My 7 year old dog struggles to climb the stairs lately. I have 2 hours."
+      - guide 'health:arthritis' was not used
+      - 'Morning walk' is 30 min, expected at most 15
+      - 'Evening walk' is 30 min, expected at most 15
+  negation-far-from-the-word: "I do not think my 5 year old dog is overweight. I have 3 hours."
+      - guide 'health:overweight' was used but should not have been
+      - schedule should not have 'Extra activity session'
+
+Summary
+  Passed: 35 of 39 (90%)
+  By category: routine 5/5, health 6/6, situation 4/4, household 4/4, self-check 5/5, guardrail 7/7, off-topic 4/4, known-hard 0/4
+  Consistency: 39 of 39 cases gave the same answer twice
+  Average confidence: 0.87 over all plans, 0.87 on passed cases, 0.81 on failed cases
+  Baseline (routine guides only): 23 of 39 cases
+  Passed only with the full knowledge base (14): arthritis-shortens-walks, surgery-recovery-removes-exercise, diabetes-fixes-meal-times, overweight-adds-activity, two-conditions-both-applied, hot-day-moves-walks, rainy-day-indoor-game, workday-uses-stated-hours, heat-plus-arthritis, saved-pet-by-name, saved-pet-age-from-profile, new-pet-around-saved-tasks, two-saved-pets-named, puppy-alone-all-day-is-flagged
+  Passed only by the baseline (2): word-with-two-meanings, negation-far-from-the-word
+
+Results written to assets/sample_runs/evaluation_results.json
+

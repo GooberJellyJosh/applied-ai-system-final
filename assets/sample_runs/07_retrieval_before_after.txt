@@ -1,0 +1,61 @@
+$ python -m src.main --date 2026-11-30 --sources routine --ask "My 6 year old dog has arthritis and it is very hot today. I have 3 hours." --style checklist
+Request: My 6 year old dog has arthritis and it is very hot today. I have 3 hours.
+Status: planned   |   Confidence: 0.70 (medium)   |   Style: checklist
+
+MON NOV 30 FOR YOUR DOG
+[ ] 07:00 Morning walk (30 min)
+[ ] 07:30 Breakfast (10 min)
+[ ] 08:00 Fresh water and bowl wash (5 min)
+[ ] 17:00 Evening walk (30 min)
+[ ] 18:00 Dinner (10 min)
+[ ] 19:00 Play or training (15 min)
+[ ] 20:00 Brush coat (10 min)
+Note: call your vet if anything seems off.
+Warning: I did not recognize these words: arthritis, hot. If they describe a health
+problem or a special situation, this plan does not account for it.
+
+$ python -m src.main --date 2026-11-30 --ask "My 6 year old dog has arthritis and it is very hot today. I have 3 hours." --style checklist
+Request: My 6 year old dog has arthritis and it is very hot today. I have 3 hours.
+Status: planned   |   Confidence: 0.93 (high)   |   Style: checklist
+
+MON NOV 30 FOR YOUR DOG
+[ ] 07:00 Morning walk (15 min)
+[ ] 07:30 Breakfast (10 min)
+[ ] 08:00 Fresh water and bowl wash (5 min)
+[ ] 11:00 Cool water top-up (5 min)
+[ ] 15:00 Cool water top-up (5 min)
+[ ] 18:00 Dinner (10 min)
+[ ] 18:10 Evening walk (15 min)
+[ ] 19:00 Play or training (15 min)
+[ ] 20:00 Brush coat (10 min)
+[ ] 20:30 Joint comfort check and gentle massage (5 min)
+Note: call your vet if anything seems off.
+
+$ python -m src.main --date 2026-11-30 --sources routine --ask "What does Luna need today? I have 2 hours."
+Request: What does Luna need today? I have 2 hours.
+Status: needs_info
+
+I need to know what kind of pet to plan for. Tell me the species and age, for example
+"Plan today for my 3 year old dog. I have 90 minutes."
+
+$ python -m src.main --date 2026-11-30 --household data/sample_household.json --ask "What does Luna need today? I have 2 hours." --style checklist
+Request: What does Luna need today? I have 2 hours.
+Status: planned   |   Confidence: 0.90 (high)   |   Style: checklist
+
+MON NOV 30 FOR LUNA
+[ ] 07:00 Scoop litter box (5 min)
+[ ] 07:15 Thyroid pill (5 min)
+[ ] 07:20 Fresh water (5 min)
+[ ] 07:25 Breakfast (5 min)
+[ ] 07:30 Mochi: Morning walk (30 min)
+[ ] 08:00 Mochi: Breakfast (10 min)
+[ ] 09:00 Comfort and appetite check (5 min)
+[ ] 12:30 Lunch (5 min)
+[ ] 17:55 Dinner (5 min)
+[ ] 18:00 Evening play session (20 min)
+[ ] 19:00 Scoop litter box (5 min)
+[ ] 20:00 Brush coat (10 min)
+Note: call your vet if anything seems off.
+Warning: In your saved schedule: 'Evening play session' is 20 min, but the guide
+suggests at most 15. I did not change saved tasks.
+

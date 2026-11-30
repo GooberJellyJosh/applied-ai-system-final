@@ -1,0 +1,54 @@
+$ python -m src.main --date 2026-11-30 --ask "My 9 year old diabetic cat Pixel. I have 2 hours." --style checklist
+Request: My 9 year old diabetic cat Pixel. I have 2 hours.
+Status: planned   |   Confidence: 0.93 (high)   |   Style: checklist
+
+MON NOV 30 FOR PIXEL
+[ ] 06:55 Scoop litter box (5 min)
+[ ] 07:00 Breakfast (5 min)
+[ ] 07:15 Insulin after breakfast (5 min)
+[ ] 07:45 Fresh water (5 min)
+[ ] 08:00 Morning play session (15 min)
+[ ] 18:45 Evening play session (15 min)
+[ ] 19:00 Dinner (5 min)
+[ ] 19:15 Insulin after dinner (5 min)
+[ ] 20:00 Brush coat (10 min)
+Note: give medication exactly as your vet prescribed.
+
+$ python -m src.style_report
+PawPal+ style report: standard summary vs. checklist style
+
+Checklist rules:
+  1. the first line is an upper-case header: DAY MON DD FOR NAME
+  2. every task line reads "[ ] HH:MM Task (N min)"
+  3. no line is longer than 60 characters
+  4. at most 16 task lines
+  5. no scores, similarities or guide ids
+  6. the last line is one short "Note:"
+
+Measure                                Standard  Checklist
+----------------------------------------------------------
+Summaries measured                           30         30
+Average words                              81.6       80.0
+Average lines                               1.0       10.9
+Longest line (characters)                   645         56
+Starts with the upper-case header            0%       100%
+Task lines that are tick boxes               0%       100%
+Average full sentences                      4.2        1.0
+Follows every checklist rule                 0%       100%
+
+Same plan, both styles
+
+Standard:
+  I planned Tue Dec 01 for your 3 year old adult dog, starting from the guide "Daily routine for an adult dog". The knowledge base says: An adult dog does well with two meals, two proper walks, fresh water, some play or training, and a quick brush. Most healthy adult dogs need thirty to sixty minutes of walking a day. The plan has 7 tasks and uses 110 of your 180 minutes of care time.
+
+Checklist:
+  TUE DEC 01 FOR YOUR DOG
+  [ ] 07:00 Morning walk (30 min)
+  [ ] 07:30 Breakfast (10 min)
+  [ ] 08:00 Fresh water and bowl wash (5 min)
+  [ ] 17:00 Evening walk (30 min)
+  [ ] 18:00 Dinner (10 min)
+  [ ] 19:00 Play or training (15 min)
+  [ ] 20:00 Brush coat (10 min)
+  Note: call your vet if anything seems off.
+

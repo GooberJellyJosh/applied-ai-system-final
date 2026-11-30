@@ -1,0 +1,90 @@
+$ python -m src.main --date 2026-11-30 --ask "My 10 year old golden retriever Rex has arthritis and it's very hot today. I have 2 hours." --trace
+Request: My 10 year old golden retriever Rex has arthritis and it's very hot today. I have 2 hours.
+Status: planned   |   Confidence: 0.88 (high)   |   Style: standard
+
+How I read your request:
+  - pet: Rex, a 10 year old senior dog  <- you said "golden retriever"; you said "10 year old"
+  - care time: 120 minutes  <- you said "2 hours"
+  - day: Mon Nov 30  <- you said "today"
+
+Guides used:
+  - routine:dog-senior  "Daily routine for a senior dog"  (similarity 0.23; matched: dog, old, senior, year)
+  - health:arthritis  "Arthritis and stiff joints"  (similarity 0.20; matched: arthritis)
+  - situation:hot-weather  "Hot weather"  (similarity 0.23; matched: hot)
+What the guides changed:
+  - health:arthritis: added "Joint comfort check and gentle massage" (1x a day)
+  - situation:hot-weather: added "Cool water top-up" (2x a day)
+  - situation:hot-weather: no outdoor activity in the heat of the day (10:00 to 18:00)
+
+Summary:
+  I planned Mon Nov 30 for Rex, a 10 year old senior dog, starting from the guide "Daily
+  routine for a senior dog" and the notes on arthritis and stiff joints, hot weather.
+  The knowledge base says: A senior dog, eight years or older, prefers several short
+  gentle walks over one long one, steady meal times, and a daily check for stiffness,
+  lumps, or changes in appetite. The plan has 12 tasks and uses 110 of your 120 minutes
+  of care time. I revised my first draft once: moved 3 tasks.
+
++-------------+-----+----------------------------------------+-----+----------+-----------------------+
+| Time        | Pet | Task                                   | Min | Priority | Source                |
++=============+=====+========================================+=====+==========+=======================+
+| 07:30-07:40 | Rex | Breakfast                              | 10  | high     | routine:dog-senior    |
+| 08:00-08:15 | Rex | Morning gentle walk                    | 15  | high     | routine:dog-senior    |
+| 08:30-08:35 | Rex | Fresh water and bowl wash              | 5   | medium   | routine:dog-senior    |
+| 09:45-10:00 | Rex | Midday gentle walk                     | 15  | high     | routine:dog-senior    |
+| 11:00-11:05 | Rex | Cool water top-up                      | 5   | high     | situation:hot-weather |
+| 15:00-15:05 | Rex | Cool water top-up                      | 5   | high     | situation:hot-weather |
+| 15:05-15:15 | Rex | Sniff and puzzle game                  | 10  | low      | routine:dog-senior    |
+| 18:00-18:10 | Rex | Dinner                                 | 10  | high     | routine:dog-senior    |
+| 18:10-18:25 | Rex | Evening gentle walk                    | 15  | high     | routine:dog-senior    |
+| 19:00-19:05 | Rex | Mobility and comfort check             | 5   | medium   | routine:dog-senior    |
+| 20:00-20:10 | Rex | Gentle brushing                        | 10  | low      | routine:dog-senior    |
+| 20:30-20:35 | Rex | Joint comfort check and gentle massage | 5   | low      | health:arthritis      |
++-------------+-----+----------------------------------------+-----+----------+-----------------------+
+Care time used: 110 of 120 minutes
+
+Changed from the first draft:
+  - Midday gentle walk: moved from 13:00 to 09:45: it was inside blocked hours
+  10:00-18:00 (no outdoor activity in the heat of the day)
+  - Sniff and puzzle game: moved from 15:00 to 15:05: it overlapped 'Cool water top-up'
+  - Evening gentle walk: moved from 17:00 to 18:10: it was inside blocked hours
+  10:00-18:00 (no outdoor activity in the heat of the day)
+
+Self-check: 9/9 checks passed, after 1 revision
+Advice: Senior dogs should see a vet twice a year. [routine:dog-senior]
+Advice: Ask your vet about pain relief for arthritis. Never give a pet human
+painkillers. [health:arthritis]
+Advice: Hold your hand on the pavement for five seconds. If it is too hot for your hand,
+it is too hot for paws. [situation:hot-weather]
+
+Trace:
+  1. GUARDRAIL: request accepted
+  2. PARSE: pet=Rex, species=dog, life_stage=senior, age_months=120, care_minutes=120,
+     day=2026-11-30
+  3. RETRIEVE: situation:hot-weather (0.23), routine:dog-senior (0.23), health:arthritis
+     (0.20), routine:dog-adult (0.13), routine:cat-senior (0.12)
+  4. PLAN: 8 care needs (12 tasks) from routine:dog-senior, health:arthritis,
+     situation:hot-weather; care time 120 min; 3 adjustment(s) from the guides
+  5. ACT: drafted 12 task(s) at the times the guides prefer
+       tools: list_saved_tasks x1, add_task x12, build_daily_plan x1
+  6. CHECK: 7/9 checks passed (failed: no_time_conflicts, outside_blocked_hours)
+  7. REVISE: moved 'Sniff and puzzle game' from 15:00 to 15:05 because it overlapped
+     'Cool water top-up'; moved 'Midday gentle walk' from 13:00 to 09:45 because it was
+     inside blocked hours 10:00-18:00 (no outdoor activity in the heat of the day);
+     moved 'Evening gentle walk' from 17:00 to 18:10 because it was inside blocked hours
+     10:00-18:00 (no outdoor activity in the heat of the day)
+       tool: detect_conflicts(day=2026-11-30) -> 1 conflict(s)
+       tool: find_free_slot(minutes=10, earliest=15:00, latest=22:00) -> 15:05
+       tool: find_latest_free_slot(minutes=10, earliest=06:30, latest=15:00) -> 14:50
+       tool: move_task('Sniff and puzzle game', from=15:00, to=15:05) -> it overlapped 'Cool water top-up'
+       tool: find_free_slot(minutes=15, earliest=18:00, latest=22:00) -> 18:10
+       tool: find_latest_free_slot(minutes=15, earliest=06:30, latest=10:00) -> 09:45
+       tool: move_task('Midday gentle walk', from=13:00, to=09:45) -> it was inside blocked hours 10:00-18:00 (no outdoor activity in the heat of the day)
+       tool: find_free_slot(minutes=15, earliest=18:00, latest=22:00) -> 18:10
+       tool: find_latest_free_slot(minutes=15, earliest=06:30, latest=10:00) -> 09:30
+       tool: move_task('Evening gentle walk', from=17:00, to=18:10) -> it was inside blocked hours 10:00-18:00 (no outdoor activity in the heat of the day)
+       tool: build_daily_plan(care_minutes=120) -> 12 scheduled, 0 left out, 110/120 minutes used
+  8. CHECK: 9/9 checks passed
+  9. SCORE: confidence 0.88 (high) from {'request_understanding': 1.0,
+     'retrieval_strength': 0.57, 'care_coverage': 1.0, 'checks_passed': 1.0}
+  10. WRITE: summary written in the standard style
+

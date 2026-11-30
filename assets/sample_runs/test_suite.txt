@@ -1,0 +1,22 @@
+$ python -m pytest
+============================= test session starts ==============================
+testpaths: tests
+collected 325 items
+
+tests/test_advisor.py ...................................                [ 10%]
+tests/test_app.py ...                                                    [ 11%]
+tests/test_care_planner.py .....................                         [ 18%]
+tests/test_evaluate.py ................................                  [ 28%]
+tests/test_guardrails.py .............................                   [ 36%]
+tests/test_knowledge_base.py ..................                          [ 42%]
+tests/test_main.py ................                                      [ 47%]
+tests/test_pawpal_system.py .....................................        [ 58%]
+tests/test_plan_checker.py ....................                          [ 64%]
+tests/test_request_parser.py ........................................... [ 78%]
+.........                                                                [ 80%]
+tests/test_response_writer.py .........................                  [ 88%]
+tests/test_retriever.py ............                                     [ 92%]
+tests/test_scheduler_tools.py ..................                         [ 97%]
+tests/test_style_report.py .......                                       [100%]
+
+============================= 325 passed ==============================

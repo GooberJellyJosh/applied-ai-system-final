@@ -1,0 +1,71 @@
+$ python -m src.main --date 2026-11-30 --household data/sample_household.json --ask "Plan Mochi's day" --trace
+Request: Plan Mochi's day
+Status: planned   |   Confidence: 0.93 (high)   |   Style: standard
+
+How I read your request:
+  - pet: Mochi, a 3 year old adult dog  <- Mochi is one of your saved pets; Mochi's saved age is 3
+  - care time: 150 minutes  <- not stated, so I used the time saved in your household
+  - day: Mon Nov 30  <- no day was mentioned, so I assumed today
+
+Guides used:
+  - routine:dog-adult  "Daily routine for an adult dog"  (similarity 0.51; matched: adult, day, dog)
+  - pet:mochi  "Mochi's saved profile"  (similarity 0.20; matched: dog)
+
+Summary:
+  I planned Mon Nov 30 for Mochi, a 3 year old adult dog, starting from the guide "Daily
+  routine for an adult dog". The knowledge base says: An adult dog does well with two
+  meals, two proper walks, fresh water, some play or training, and a quick brush. Most
+  healthy adult dogs need thirty to sixty minutes of walking a day. The plan has 9 tasks
+  and uses 135 of your 150 minutes of care time. I revised my first draft once: moved 2
+  tasks.
+
++-------------+-------+---------------------------+-----+----------+-------------------+
+| Time        | Pet   | Task                      | Min | Priority | Source            |
++=============+=======+===========================+=====+==========+===================+
+| 07:15-07:20 | Luna  | Thyroid pill              | 5   | high     | saved             |
+| 07:30-08:00 | Mochi | Morning walk              | 30  | high     | saved             |
+| 08:00-08:10 | Mochi | Breakfast                 | 10  | high     | saved             |
+| 08:10-08:15 | Mochi | Fresh water and bowl wash | 5   | medium   | routine:dog-adult |
+| 17:00-17:30 | Mochi | Evening walk              | 30  | high     | routine:dog-adult |
+| 17:50-18:00 | Mochi | Dinner                    | 10  | high     | routine:dog-adult |
+| 18:00-18:20 | Luna  | Evening play session      | 20  | medium   | saved             |
+| 19:00-19:15 | Mochi | Play or training          | 15  | medium   | routine:dog-adult |
+| 20:00-20:10 | Mochi | Brush coat                | 10  | low      | routine:dog-adult |
++-------------+-------+---------------------------+-----+----------+-------------------+
+Care time used: 135 of 150 minutes
+
+Changed from the first draft:
+  - Fresh water and bowl wash: moved from 08:00 to 08:10: it overlapped 'Breakfast'
+  - Dinner: moved from 18:00 to 17:50: it overlapped 'Evening play session'
+
+Self-check: 9/9 checks passed, after 1 revision
+Warning: You did not say how much time you have, so I used the 150 minutes saved in your
+household.
+
+Trace:
+  1. GUARDRAIL: request accepted
+  2. PARSE: pet=Mochi, species=dog, life_stage=adult, age_months=36, care_minutes=None,
+     day=2026-11-30
+  3. RETRIEVE: routine:dog-adult (0.51), pet:mochi (0.20), routine:dog-senior (0.19),
+     routine:cat-adult (0.14), routine:cat-young (0.09)
+  4. PLAN: 5 care needs (7 tasks) from routine:dog-adult, pet:mochi; care time 150 min
+  5. ACT: drafted 5 task(s) at the times the guides prefer; 2 saved task(s) already
+     cover part of the routine
+       tools: list_saved_tasks x1, add_task x5, build_daily_plan x1
+  6. CHECK: 8/9 checks passed (failed: no_time_conflicts)
+  7. REVISE: moved 'Fresh water and bowl wash' from 08:00 to 08:10 because it overlapped
+     'Breakfast'; moved 'Dinner' from 18:00 to 17:50 because it overlapped 'Evening play
+     session'
+       tool: detect_conflicts(day=2026-11-30) -> 2 conflict(s)
+       tool: find_free_slot(minutes=5, earliest=08:00, latest=22:00) -> 08:10
+       tool: find_latest_free_slot(minutes=5, earliest=06:30, latest=08:00) -> 07:25
+       tool: move_task('Fresh water and bowl wash', from=08:00, to=08:10) -> it overlapped 'Breakfast'
+       tool: find_free_slot(minutes=10, earliest=18:00, latest=22:00) -> 18:20
+       tool: find_latest_free_slot(minutes=10, earliest=06:30, latest=18:00) -> 17:50
+       tool: move_task('Dinner', from=18:00, to=17:50) -> it overlapped 'Evening play session'
+       tool: build_daily_plan(care_minutes=150) -> 9 scheduled, 0 left out, 135/150 minutes used
+  8. CHECK: 9/9 checks passed
+  9. SCORE: confidence 0.93 (high) from {'request_understanding': 0.85,
+     'retrieval_strength': 1.0, 'care_coverage': 1.0, 'checks_passed': 1.0}
+  10. WRITE: summary written in the standard style
+

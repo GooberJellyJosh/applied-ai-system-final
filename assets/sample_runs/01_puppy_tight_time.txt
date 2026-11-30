@@ -1,0 +1,81 @@
+$ python -m src.main --date 2026-11-30 --ask "Plan tomorrow for Biscuit, my 4 month old puppy. I have 90 minutes." --trace
+Request: Plan tomorrow for Biscuit, my 4 month old puppy. I have 90 minutes.
+Status: planned   |   Confidence: 0.83 (high)   |   Style: standard
+
+How I read your request:
+  - pet: Biscuit, a 4 month old puppy  <- you said "puppy"; you said "4 month old"
+  - care time: 90 minutes  <- you said "90 minutes"
+  - day: Tue Dec 01  <- you said "tomorrow"
+
+Guides used:
+  - routine:dog-young  "Daily routine for a puppy"  (similarity 0.30; matched: minutes, month, puppy)
+What the guides changed:
+  - routine:dog-young: each walk is 20 minutes (5 minutes per month of age, at 4 months)
+
+Summary:
+  I planned Tue Dec 01 for Biscuit, a 4 month old puppy, starting from the guide "Daily
+  routine for a puppy". The knowledge base says: A puppy under twelve months needs small
+  frequent meals, a potty break every few hours, short walks that grow with age, and
+  brief training sessions. A common rule is five minutes of walking per month of age,
+  twice a day. The plan has 11 tasks and uses 90 of your 90 minutes of care time. I
+  revised my first draft 2 times: shortened 3 tasks. Left out: Brushing and handling
+  practice, Play and socialization, Training session.
+
++-------------+---------+--------------+-----+----------+-------------------+
+| Time        | Pet     | Task         | Min | Priority | Source            |
++=============+=========+==============+=====+==========+===================+
+| 07:00-07:05 | Biscuit | Potty break  | 5   | high     | routine:dog-young |
+| 07:30-07:40 | Biscuit | Breakfast    | 10  | high     | routine:dog-young |
+| 08:00-08:15 | Biscuit | Morning walk | 15  | high     | routine:dog-young |
+| 10:00-10:05 | Biscuit | Potty break  | 5   | high     | routine:dog-young |
+| 12:30-12:40 | Biscuit | Lunch        | 10  | high     | routine:dog-young |
+| 13:00-13:05 | Biscuit | Potty break  | 5   | high     | routine:dog-young |
+| 16:00-16:05 | Biscuit | Potty break  | 5   | high     | routine:dog-young |
+| 17:00-17:15 | Biscuit | Evening walk | 15  | high     | routine:dog-young |
+| 18:00-18:10 | Biscuit | Dinner       | 10  | high     | routine:dog-young |
+| 19:00-19:05 | Biscuit | Potty break  | 5   | high     | routine:dog-young |
+| 21:30-21:35 | Biscuit | Potty break  | 5   | high     | routine:dog-young |
++-------------+---------+--------------+-----+----------+-------------------+
+Care time used: 90 of 90 minutes
+
+Changed from the first draft:
+  - Morning walk: shortened from 20 to 15 minutes: the day was 10 min over the care time
+  - Evening walk: shortened from 20 to 15 minutes: the day was 10 min over the care time
+
+Left out:
+  - 09:00 Training session (medium): did not fit in 90 minutes of care time
+  - 15:00 Play and socialization (medium): did not fit in 90 minutes of care time
+  - 18:30 Training session (medium): did not fit in 90 minutes of care time
+  - 20:00 Brushing and handling practice (low): did not fit in 90 minutes of care time
+
+Self-check: 9/9 checks passed, after 2 revisions
+Advice: Puppies sleep a lot. Leave quiet nap time between activities.
+[routine:dog-young]
+
+Trace:
+  1. GUARDRAIL: request accepted
+  2. PARSE: pet=Biscuit, species=dog, life_stage=young, age_months=4, care_minutes=90,
+     day=2026-12-01
+  3. RETRIEVE: routine:dog-young (0.30), routine:dog-adult (0.15), routine:dog-senior
+     (0.13), routine:cat-young (0.03), routine:cat-senior (0.03)
+  4. PLAN: 6 care needs (15 tasks) from routine:dog-young; care time 90 min; 1
+     adjustment(s) from the guides
+  5. ACT: drafted 15 task(s) at the times the guides prefer
+       tools: list_saved_tasks x1, add_task x15, build_daily_plan x1
+  6. CHECK: 8/9 checks passed (failed: essential_care_fits); notes:
+     everything_fits_care_time: 6 task(s) left out
+  7. REVISE: shortened 'Play and socialization' from 15 to 10 min to fit the care time
+       tool: shorten_task('Play and socialization', from=15, to=10) -> the day was 40 min over the care time
+       tool: build_daily_plan(care_minutes=90) -> 9 scheduled, 6 left out, 90/90 minutes used
+  8. CHECK: 8/9 checks passed (failed: essential_care_fits); notes:
+     everything_fits_care_time: 6 task(s) left out
+  9. REVISE: shortened 'Morning walk' from 20 to 15 min to fit the care time; shortened
+     'Evening walk' from 20 to 15 min to fit the care time
+       tool: shorten_task('Morning walk', from=20, to=15) -> the day was 10 min over the care time
+       tool: shorten_task('Evening walk', from=20, to=15) -> the day was 10 min over the care time
+       tool: build_daily_plan(care_minutes=90) -> 11 scheduled, 4 left out, 90/90 minutes used
+  10. CHECK: 9/9 checks passed; notes: everything_fits_care_time: 4 task(s) left out
+  11. SCORE: confidence 0.83 (high) from {'request_understanding': 1.0,
+     'retrieval_strength': 0.74, 'care_coverage': 0.82, 'checks_passed': 1.0}
+  12. WRITE: summary written in the standard style
+

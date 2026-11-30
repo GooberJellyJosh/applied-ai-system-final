@@ -1,0 +1,119 @@
+$ python -m src.main --date 2026-11-30 --household data/sample_household.json --ask "What does Luna need today? I work 9 to 5." --full-trace
+Request: What does Luna need today? I work 9 to 5.
+Status: partial   |   Confidence: 0.45 (low)   |   Style: standard
+
+How I read your request:
+  - pet: Luna, a 12 year old senior cat  <- Luna is one of your saved pets; Luna's saved age is 12
+  - care time: 150 minutes  <- not stated, so I used the time saved in your household
+  - day: Mon Nov 30  <- you said "today"
+  - away: 09:00 to 17:00  <- you said "9 to 5"
+
+Guides used:
+  - routine:cat-senior  "Daily routine for a senior cat"  (similarity 0.25; matched: cat, senior)
+  - pet:luna  "Luna's saved profile"  (similarity 0.54; matched: cat, luna)
+  - situation:workday  "Owner at work or away during the day"  (similarity 0.33; matched: work)
+What the guides changed:
+  - situation:workday: nothing is scheduled while the owner is out (09:00 to 17:00)
+
+Summary:
+  I planned Mon Nov 30 for Luna, a 12 year old senior cat, starting from the guide
+  "Daily routine for a senior cat" and the notes on owner at work or away during the
+  day. The knowledge base says: A senior cat, eleven years or older, does better on
+  three small meals, gentle play, a litter box scooped twice a day, and help with
+  grooming. The plan has 11 tasks and uses 105 of your 150 minutes of care time. I
+  revised my first draft once: moved 4 tasks, could not place 1 task. Left out: Lunch.
+  This plan still has a problem I could not fix, so read the warnings below.
+
++-------------+-------+----------------------------+-----+----------+--------------------+
+| Time        | Pet   | Task                       | Min | Priority | Source             |
++=============+=======+============================+=====+==========+====================+
+| 07:00-07:05 | Luna  | Scoop litter box           | 5   | high     | routine:cat-senior |
+| 07:15-07:20 | Luna  | Thyroid pill               | 5   | high     | saved              |
+| 07:20-07:25 | Luna  | Fresh water                | 5   | medium   | routine:cat-senior |
+| 07:25-07:30 | Luna  | Breakfast                  | 5   | high     | routine:cat-senior |
+| 07:30-08:00 | Mochi | Morning walk               | 30  | high     | saved              |
+| 08:00-08:10 | Mochi | Breakfast                  | 10  | high     | saved              |
+| 08:55-09:00 | Luna  | Comfort and appetite check | 5   | low      | routine:cat-senior |
+| 17:55-18:00 | Luna  | Dinner                     | 5   | high     | routine:cat-senior |
+| 18:00-18:20 | Luna  | Evening play session       | 20  | medium   | saved              |
+| 19:00-19:05 | Luna  | Scoop litter box           | 5   | high     | routine:cat-senior |
+| 20:00-20:10 | Luna  | Brush coat                 | 10  | medium   | routine:cat-senior |
++-------------+-------+----------------------------+-----+----------+--------------------+
+Care time used: 105 of 150 minutes
+
+Changed from the first draft:
+  - Fresh water: moved from 07:45 to 07:20: it overlapped 'Morning walk'
+  - Breakfast: moved from 07:30 to 07:25: it overlapped 'Morning walk'
+  - Comfort and appetite check: moved from 09:00 to 08:55: it was inside blocked hours
+  09:00-17:00 (nothing is scheduled while the owner is out)
+  - Dinner: moved from 18:00 to 17:55: it overlapped 'Evening play session'
+
+Left out:
+  - 12:30 Lunch (high): no free time near 12:30: it was inside blocked hours 09:00-17:00
+  (nothing is scheduled while the owner is out)
+
+Self-check: 8/9 checks passed (failed: essential_care_fits), after 1 revision
+Warning: You did not say how much time you have, so I used the 150 minutes saved in your
+household.
+Warning: Check failed (essential_care_fits): not scheduled: '12:30 Lunch'.
+Warning: In your saved schedule: 'Evening play session' is 20 min, but the guide
+suggests at most 15. I did not change saved tasks.
+Advice: Senior cats should see a vet twice a year. [routine:cat-senior]
+Advice: Young, senior or anxious pets may need a midday visit from a friend or a walker.
+[situation:workday]
+
+Trace:
+  1. GUARDRAIL: request accepted
+  2. PARSE: pet=Luna, species=cat, life_stage=senior, age_months=144, care_minutes=None,
+     day=2026-11-30, away=09:00-17:00
+  3. RETRIEVE: pet:luna (0.54), situation:workday (0.33), routine:cat-senior (0.25),
+     routine:cat-adult (0.16), routine:dog-senior (0.08)
+  4. PLAN: 6 care needs (9 tasks) from routine:cat-senior, pet:luna, situation:workday;
+     care time 150 min; 1 adjustment(s) from the guides
+  5. ACT: drafted 8 task(s) at the times the guides prefer; 1 saved task(s) already
+     cover part of the routine
+       tool: list_saved_tasks(day=2026-11-30) -> 07:15 Thyroid pill (Luna), 07:30 Morning walk (Mochi), 08:00 Breakfast (Mochi), 18:00 Evening play session (Luna)
+       tool: add_task('Scoop litter box', time=07:00, minutes=5, priority=high) -> added
+       tool: add_task('Scoop litter box', time=19:00, minutes=5, priority=high) -> added
+       tool: add_task('Breakfast', time=07:30, minutes=5, priority=high) -> added
+       tool: add_task('Lunch', time=12:30, minutes=5, priority=high) -> added
+       tool: add_task('Dinner', time=18:00, minutes=5, priority=high) -> added
+       tool: add_task('Fresh water', time=07:45, minutes=5, priority=medium) -> added
+       tool: add_task('Brush coat', time=20:00, minutes=10, priority=medium) -> added
+       tool: add_task('Comfort and appetite check', time=09:00, minutes=5, priority=low) -> added
+       tool: build_daily_plan(care_minutes=150) -> 12 scheduled, 0 left out, 110/150 minutes used
+  6. CHECK: 7/9 checks passed (failed: no_time_conflicts, outside_blocked_hours); notes:
+     saved_schedule_is_clean: 'Evening play session' is 20 min, but the guide suggests
+     at most 15
+  7. REVISE: moved 'Breakfast' from 07:30 to 07:25 because it overlapped 'Morning walk';
+     moved 'Fresh water' from 07:45 to 07:20 because it overlapped 'Morning walk'; moved
+     'Dinner' from 18:00 to 17:55 because it overlapped 'Evening play session'; moved
+     'Comfort and appetite check' from 09:00 to 08:55 because it was inside blocked
+     hours 09:00-17:00 (nothing is scheduled while the owner is out); could not place
+     'Lunch' (12:30) because it was inside blocked hours 09:00-17:00 (nothing is
+     scheduled while the owner is out)
+       tool: detect_conflicts(day=2026-11-30) -> 3 conflict(s)
+       tool: find_free_slot(minutes=5, earliest=07:30, latest=09:00) -> 08:10
+       tool: find_latest_free_slot(minutes=5, earliest=06:30, latest=07:30) -> 07:25
+       tool: move_task('Breakfast', from=07:30, to=07:25) -> it overlapped 'Morning walk'
+       tool: find_free_slot(minutes=5, earliest=07:45, latest=09:00) -> 08:10
+       tool: find_latest_free_slot(minutes=5, earliest=06:30, latest=07:45) -> 07:20
+       tool: move_task('Fresh water', from=07:45, to=07:20) -> it overlapped 'Morning walk'
+       tool: find_free_slot(minutes=5, earliest=18:00, latest=22:00) -> 18:20
+       tool: find_latest_free_slot(minutes=5, earliest=17:00, latest=18:00) -> 17:55
+       tool: move_task('Dinner', from=18:00, to=17:55) -> it overlapped 'Evening play session'
+       tool: find_free_slot(minutes=5, earliest=17:00, latest=22:00) -> 17:00
+       tool: find_latest_free_slot(minutes=5, earliest=06:30, latest=09:00) -> 08:55
+       tool: move_task('Comfort and appetite check', from=09:00, to=08:55) -> it was inside blocked hours 09:00-17:00 (nothing is scheduled while the owner is out)
+       tool: find_free_slot(minutes=5, earliest=17:00, latest=22:00) -> 17:00
+       tool: find_latest_free_slot(minutes=5, earliest=06:30, latest=09:00) -> 08:50
+       tool: drop_task('Lunch', time=12:30) -> no free time near 12:30: it was inside blocked hours 09:00-17:00 (nothing is scheduled while the owner is out)
+       tool: build_daily_plan(care_minutes=150) -> 11 scheduled, 0 left out, 105/150 minutes used
+  8. CHECK: 8/9 checks passed (failed: essential_care_fits); notes:
+     everything_fits_care_time: 1 task(s) left out; saved_schedule_is_clean: 'Evening
+     play session' is 20 min, but the guide suggests at most 15
+  9. SCORE: confidence 0.45 (low) from {'request_understanding': 0.85,
+     'retrieval_strength': 0.62, 'care_coverage': 0.86, 'checks_passed': 0.89}; capped
+     because a check failed
+  10. WRITE: summary written in the standard style
+

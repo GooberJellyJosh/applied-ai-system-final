@@ -1,0 +1,61 @@
+$ python -m src.main --date 2026-11-30 --ask "Does this plan work for my 3 year old dog? I have 3 hours." --style checklist
+Request: Does this plan work for my 3 year old dog? I have 3 hours.
+Status: planned   |   Confidence: 0.97 (high)   |   Style: checklist
+
+MON NOV 30 FOR YOUR DOG
+[ ] 07:00 Morning walk (30 min)
+[ ] 07:30 Breakfast (10 min)
+[ ] 08:00 Fresh water and bowl wash (5 min)
+[ ] 17:00 Evening walk (30 min)
+[ ] 18:00 Dinner (10 min)
+[ ] 19:00 Play or training (15 min)
+[ ] 20:00 Brush coat (10 min)
+Note: call your vet if anything seems off.
+
+$ python -m src.main --date 2026-11-30 --ask "Plan for my 3 year old dog and my 2 year old cat. I have 4 hours." --style checklist
+Request: Plan for my 3 year old dog and my 2 year old cat. I have 4 hours.
+Status: planned   |   Confidence: 0.60 (medium)   |   Style: checklist
+
+MON NOV 30 FOR YOUR DOG
+[ ] 07:00 Morning walk (30 min)
+[ ] 07:30 Breakfast (10 min)
+[ ] 08:00 Fresh water and bowl wash (5 min)
+[ ] 17:00 Evening walk (30 min)
+[ ] 18:00 Dinner (10 min)
+[ ] 19:00 Play or training (15 min)
+[ ] 20:00 Brush coat (10 min)
+Note: call your vet if anything seems off.
+Warning: You mentioned more than one kind of pet. I planned for the dog only; ask
+separately for the cat.
+
+$ python -m src.main --date 2026-11-30 --ask "My 7 year old dog struggles to climb the stairs lately. I have 2 hours." --style checklist
+Request: My 7 year old dog struggles to climb the stairs lately. I have 2 hours.
+Status: planned   |   Confidence: 0.70 (medium)   |   Style: checklist
+
+MON NOV 30 FOR YOUR DOG
+[ ] 07:00 Morning walk (30 min)
+[ ] 07:30 Breakfast (10 min)
+[ ] 08:00 Fresh water and bowl wash (5 min)
+[ ] 17:00 Evening walk (30 min)
+[ ] 18:00 Dinner (10 min)
+[ ] 19:00 Play or training (15 min)
+[ ] 20:00 Brush coat (10 min)
+Note: call your vet if anything seems off.
+Warning: I did not recognize these words: struggles, climb, stairs. If they describe a
+health problem or a special situation, this plan does not account for it.
+
+$ python -m src.main --date 2026-11-30 --ask "I do not think my 5 year old dog is overweight. I have 3 hours." --style checklist
+Request: I do not think my 5 year old dog is overweight. I have 3 hours.
+Status: planned   |   Confidence: 0.97 (high)   |   Style: checklist
+
+MON NOV 30 FOR YOUR DOG
+[ ] 07:00 Morning walk (30 min)
+[ ] 07:30 Breakfast (10 min)
+[ ] 08:00 Fresh water and bowl wash (5 min)
+[ ] 12:00 Extra activity session (15 min)
+[ ] 17:00 Evening walk (30 min)
+[ ] 18:00 Dinner (10 min)
+[ ] 19:00 Play or training (15 min)
+[ ] 20:00 Brush coat (10 min)
+Note: call your vet if anything seems off.
+
