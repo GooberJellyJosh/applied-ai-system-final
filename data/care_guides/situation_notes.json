@@ -14,7 +14,7 @@
           "applies_to_tag": "outdoor",
           "start": "10:00",
           "end": "18:00",
-          "explanation": "no outdoor activity between 10:00 and 18:00"
+          "explanation": "no outdoor activity in the heat of the day"
         },
         {
           "type": "cap_duration",
