@@ -1,11 +1,19 @@
+"""PawPal+ web app: the original scheduler screens plus the care advisor."""
+
+import os
 from datetime import date
 from pathlib import Path
 
 import streamlit as st
 
+from src.advisor import AdvisorResponse, CareAdvisor
+from src.app_logging import configure_file_logging
+from src.knowledge_base import KnowledgeBaseError, load_knowledge_base
 from src.pawpal_system import Owner, Pet, Scheduler, Task
+from src.response_writer import CHECKLIST_STYLE, STYLES
 
-DATA_FILE = Path(__file__).with_name("data.json")
+# The saved household. The environment variable lets tests point the app at a temporary file.
+DATA_FILE = Path(os.environ.get("PAWPAL_DATA_FILE", Path(__file__).with_name("data.json")))
 PRIORITY_ICON = {"high": "🔴 high", "medium": "🟡 medium", "low": "🟢 low"}
 SPECIES_ICON = {"dog": "🐶", "cat": "🐱", "other": "🐾"}
 
@@ -31,6 +39,81 @@ def task_rows(tasks: list[Task]) -> list[dict]:
         }
         for t in tasks
     ]
+
+
+def ask_advisor(request_text: str, style: str) -> AdvisorResponse | None:
+    """Send a request to the care advisor, planning around the saved household if there is one."""
+    try:
+        knowledge_base = load_knowledge_base(household_path=DATA_FILE if DATA_FILE.exists() else None)
+    except KnowledgeBaseError as error:
+        st.error(f"The care guides could not be loaded: {error}")
+        return None
+    advisor = CareAdvisor(knowledge_base, logger=configure_file_logging())
+    return advisor.answer(request_text, style=style)
+
+
+def show_advisor_response(response: AdvisorResponse) -> None:
+    """Show the advisor's answer: status, summary, schedule, warnings, advice and trace."""
+    if not response.has_plan:
+        # Refusals and emergencies are shown as a message, never as a schedule.
+        show_message = st.error if response.status == "emergency" else st.warning
+        show_message(response.message)
+        return
+
+    status_column, confidence_column, time_column = st.columns(3)
+    status_column.metric("Status", response.status)
+    confidence_column.metric("Confidence", f"{response.confidence.value:.2f} ({response.confidence.level})")
+    time_column.metric("Care time used", f"{response.minutes_used}/{response.spec.care_minutes} min")
+
+    if response.style == CHECKLIST_STYLE:
+        st.code(response.summary, language=None)
+    else:
+        st.write(response.summary)
+        st.table(
+            [
+                {
+                    "Time": f"{planned.task.time}–{planned.task.end_time}",
+                    "Pet": planned.task.pet_name,
+                    "Task": planned.task.description,
+                    "Min": planned.task.duration_minutes,
+                    "Priority": PRIORITY_ICON[planned.task.priority],
+                    "Source": planned.source_id,
+                }
+                for planned in response.scheduled
+            ]
+        )
+    if response.left_out:
+        st.info("Left out: " + "; ".join(f"{planned.task.description} ({reason})" for planned, reason in response.left_out))
+    for warning in response.warnings:
+        st.warning(warning)
+    for advice_text, source_id in response.advice:
+        st.caption(f"💡 {advice_text} [{source_id}]")
+    with st.expander("How the advisor got here"):
+        st.write(f"Self-check: {response.check_report.summary()}, after {response.revision_count} revision(s)")
+        for step_number, step in enumerate(response.trace, start=1):
+            st.write(f"{step_number}. **{step.stage}**: {step.detail}")
+
+
+def add_planned_tasks_to_schedule(response: AdvisorResponse) -> int:
+    """Copy the tasks the advisor added into the owner's schedule. Returns how many were added."""
+    current_owner: Owner = st.session_state.owner
+    pet = current_owner.get_pet(response.spec.pet_name)
+    if pet is None:
+        pet = Pet(response.spec.pet_name, response.spec.species, (response.spec.age_months or 0) // 12)
+        current_owner.add_pet(pet)
+    for planned in response.new_tasks:
+        pet.add_task(
+            Task(
+                planned.task.description,
+                planned.task.time,
+                planned.task.duration_minutes,
+                planned.task.priority,
+                planned.task.frequency,
+                due_date=planned.task.due_date,
+            )
+        )
+    save()
+    return len(response.new_tasks)
 
 
 # Streamlit reruns this script on every interaction, so the Owner lives in
@@ -78,6 +161,33 @@ with st.expander("➕ Add a pet", expanded=not owner.pets):
                     st.success(f"Added {pet_name.strip()}!")
                 except ValueError as e:
                     st.error(str(e))
+
+# --- Ask the care advisor ---------------------------------------------------
+st.subheader("💬 Ask the care advisor")
+st.caption(
+    "Describe a pet and your day in plain English. The advisor looks up its care guides, drafts a schedule "
+    "around the tasks you already have, checks its own work, and fixes what it can."
+)
+with st.form("ask_advisor"):
+    request_text = st.text_input(
+        "Request", placeholder="Plan tomorrow for Biscuit, my 4 month old puppy. I have 90 minutes."
+    )
+    summary_style = st.radio("Summary style", STYLES, horizontal=True)
+    if st.form_submit_button("Plan the day", type="primary"):
+        st.session_state.advisor_response = ask_advisor(request_text, summary_style)
+
+advisor_response = st.session_state.get("advisor_response")
+if advisor_response is not None:
+    show_advisor_response(advisor_response)
+    # Nothing is added to the schedule until the owner has read the plan and approves it.
+    if advisor_response.has_plan and advisor_response.new_tasks:
+        if st.button(f"Add these {len(advisor_response.new_tasks)} tasks to my schedule"):
+            added_count = add_planned_tasks_to_schedule(advisor_response)
+            st.session_state.flash = f"Added {added_count} tasks for {advisor_response.spec.pet_name}."
+            del st.session_state.advisor_response
+            st.rerun()
+
+st.divider()
 
 if not owner.pets:
     st.info("Add your first pet above to start scheduling tasks.")
