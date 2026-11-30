@@ -299,8 +299,9 @@ class Scheduler:
         cursor = _to_minutes(earliest)
         for task in busy:
             if task.start_minutes - cursor >= duration_minutes:
-                return _to_hhmm(cursor)
+                break  # the gap before this task is long enough
             cursor = max(cursor, task.end_minutes)
+        # The slot must also end by `latest`, even when the gap before the next task is long.
         if _to_minutes(latest) - cursor >= duration_minutes:
             return _to_hhmm(cursor)
         return None

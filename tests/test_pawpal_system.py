@@ -261,6 +261,13 @@ def test_next_available_slot_finds_first_gap(owner, scheduler):
     assert scheduler.find_next_available_slot(30, DAY) == "08:00"
 
 
+def test_next_available_slot_never_runs_past_the_latest_time(owner, scheduler):
+    # The gap before the noon task is long, but a 30 minute task starting at 08:50 would end after 09:00.
+    add(owner, "Mochi", "Vet appointment", "12:00", 45)
+    assert scheduler.find_next_available_slot(30, DAY, earliest="08:50", latest="09:00") is None
+    assert scheduler.find_next_available_slot(30, DAY, earliest="08:30", latest="09:00") == "08:30"
+
+
 def test_next_available_slot_returns_none_when_day_is_full(owner, scheduler):
     add(owner, "Mochi", "All day", "07:00", minutes=15 * 60)
     assert scheduler.find_next_available_slot(15, DAY) is None
