@@ -35,6 +35,7 @@ LIFE_STAGE_LIMITS_MONTHS = {
 SPECIES_WORDS = {
     "dog": [
         "dog", "dogs", "puppy", "puppies", "pup", "doggo", "canine", "labrador", "lab", "retriever", "poodle",
+        "golden retriever", "border collie", "french bulldog", "shih tzu",
         "husky", "beagle", "terrier", "bulldog", "chihuahua", "dachshund", "german shepherd", "corgi", "pug",
     ],
     "cat": ["cat", "cats", "kitten", "kittens", "kitty", "feline", "tabby", "siamese", "persian", "maine coon"],
@@ -79,6 +80,16 @@ NOT_NAMES = {
 # Words that suggest the owner is talking about being out of the house.
 AWAY_WORDS = ["work", "working", "office", "job", "shift", "away", "out", "gone", "school", "commute"]
 
+# Ordinary request words that carry no care information and are never reported as unrecognized.
+GENERAL_REQUEST_WORDS = frozenset(
+    """
+    plan plans planning schedule today tomorrow tonight new give make build create help show tell
+    think want wants like look looks lately recently really pretty sure only free time times
+    day days hour hours hrs minute minutes min mins week weeks month months year years old pet pets
+    get got take takes should could would let lets know good best right
+    """.split()
+)
+
 # Activities that a number of minutes can describe without being the owner's time budget.
 TASK_NOUNS = "walk|walks|run|jog|play|session|sessions|nap|break|breaks|meal|meals"
 
@@ -100,6 +111,7 @@ class ParsedRequest:
     unsupported_species: str | None = None
     saved_pet: Pet | None = None
     mentions_several_pets: bool = False  # only the first pet is planned for
+    unrecognized_words: list[str] = field(default_factory=list)  # words nothing in the system understood
     evidence: dict[str, str] = field(default_factory=dict)  # fact -> the wording behind it
     warnings: list[str] = field(default_factory=list)
 
@@ -285,6 +297,18 @@ def find_away_window(lowered_text: str) -> tuple[tuple[str, str], str] | None:
         return None
     window = (_to_clock_time(start_hour, start_minutes), _to_clock_time(end_hour, end_minutes))
     return window, range_match.group(0)
+
+
+def words_the_parser_understands(parsed: ParsedRequest) -> set[str]:
+    """Every single word the parser can make use of, including this request's pet name."""
+    understood = set(GENERAL_REQUEST_WORDS) | set(NUMBER_WORDS) | set(AWAY_WORDS)
+    understood.update(YOUNG_WORDS + SENIOR_WORDS + ADULT_WORDS)
+    for phrases in list(SPECIES_WORDS.values()) + [UNSUPPORTED_SPECIES_WORDS]:
+        for phrase in phrases:
+            understood.update(phrase.split())
+    if parsed.pet_name:
+        understood.add(parsed.pet_name.lower())
+    return understood
 
 
 def parse_request(request_text: str, today: date, household_owner: Owner | None = None) -> ParsedRequest:

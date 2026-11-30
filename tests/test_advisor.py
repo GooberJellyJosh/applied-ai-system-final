@@ -266,6 +266,26 @@ def test_second_pet_in_the_request_is_not_planned_and_is_warned_about(advisor):
     assert response.confidence.value <= plan_checker.CAP_WHEN_SEVERAL_PETS
 
 
+def test_unrecognized_words_are_reported_and_lower_confidence(advisor):
+    response = ask(advisor, "My 7 year old dog struggles to climb the stairs lately. I have 2 hours.")
+    assert response.parsed.unrecognized_words == ["struggles", "climb", "stairs"]
+    assert any("did not recognize these words: struggles, climb, stairs" in warning for warning in response.warnings)
+    assert response.confidence.value <= plan_checker.CAP_WHEN_WORDS_WERE_NOT_RECOGNIZED
+    assert "some words were not recognized" in response.confidence.caps_applied
+
+
+def test_one_stray_word_is_not_worth_a_warning(advisor):
+    response = ask(advisor, "Plan a lovely day for Rex, my 3 year old dog. I have 3 hours.")
+    assert response.parsed.unrecognized_words == ["lovely"]
+    assert not any("did not recognize" in warning for warning in response.warnings)
+    assert response.confidence.level == "high"
+
+
+def test_pet_names_and_breeds_are_not_reported_as_unrecognized(advisor):
+    response = ask(advisor, "Plan today for Biscuit, my 4 year old golden retriever. I have 3 hours.")
+    assert response.parsed.unrecognized_words == []
+
+
 # --- Error handling and logging -------------------------------------------------------
 
 

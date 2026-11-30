@@ -27,9 +27,9 @@ from src.guardrails import STATUS_OK, check_request
 from src.knowledge_base import CareNeed, KnowledgeBase, load_emergency_signs
 from src.pawpal_system import PRIORITY_RANK, DailyPlan, Owner, Pet, Task
 from src.plan_checker import CheckReport, ConfidenceScore, run_checks, score_confidence
-from src.request_parser import ParsedRequest, parse_request
+from src.request_parser import ParsedRequest, parse_request, words_the_parser_understands
 from src.response_writer import STANDARD_STYLE, write_summary
-from src.retriever import RetrievalHit, Retriever
+from src.retriever import STOP_WORDS, RetrievalHit, Retriever, split_words
 from src.scheduler_tools import DAY_END, DAY_START, PlannedTask, SchedulerToolbox, ToolCall, to_clock_time, to_minutes
 
 # Outcomes of a request that got past the guardrail.
@@ -174,6 +174,7 @@ class CareAdvisor:
 
         # PARSE: read the facts in the request.
         parsed = parse_request(cleaned_request, today, self.knowledge_base.household_owner)
+        parsed.unrecognized_words = self._find_unrecognized_words(parsed)
         response.parsed = parsed
         trace.append(TraceStep("PARSE", self._describe_parsed(parsed)))
 
@@ -280,6 +281,22 @@ class CareAdvisor:
         self.logger.info("DECLINED %s", response.status)
         return response
 
+    def _find_unrecognized_words(self, parsed: ParsedRequest) -> list[str]:
+        """List the words in the request that neither the parser nor any guide understands.
+
+        These are how the advisor notices that part of a request went over its
+        head, for example a symptom that no health note mentions.
+        """
+        understood_by_parser = words_the_parser_understands(parsed)
+        unrecognized = []
+        for word in split_words(parsed.original_text):
+            is_content_word = word.isalpha() and len(word) > 2 and word not in STOP_WORDS
+            if not is_content_word or word in understood_by_parser or self.retriever.knows(word):
+                continue
+            if word not in unrecognized:
+                unrecognized.append(word)
+        return unrecognized
+
     @staticmethod
     def _describe_parsed(parsed: ParsedRequest) -> str:
         """One line saying what the parser understood."""
@@ -293,6 +310,8 @@ class CareAdvisor:
         ]
         if parsed.owner_away_window:
             facts.append(f"away={parsed.owner_away_window[0]}-{parsed.owner_away_window[1]}")
+        if parsed.unrecognized_words:
+            facts.append(f"unrecognized={parsed.unrecognized_words}")
         return ", ".join(facts)
 
     @staticmethod
@@ -609,6 +628,11 @@ class CareAdvisor:
         elif spec.care_minutes_source == "default":
             response.warnings.append(
                 f"You did not say how much time you have, so I assumed {spec.care_minutes} minutes."
+            )
+        if len(parsed.unrecognized_words) >= plan_checker.UNRECOGNIZED_WORDS_THAT_MATTER:
+            response.warnings.append(
+                f"I did not recognize these words: {', '.join(parsed.unrecognized_words)}. If they describe a health "
+                "problem or a special situation, this plan does not account for it."
             )
         response.warnings.extend(state.warnings)
 

@@ -75,3 +75,10 @@ def test_same_query_gives_the_same_ranking_every_time(knowledge_base):
     first_run = [(hit.document.doc_id, hit.similarity) for hit in retriever.search("kitten play litter")]
     second_run = [(hit.document.doc_id, hit.similarity) for hit in retriever.search("kitten play litter")]
     assert first_run == second_run
+
+
+def test_retriever_knows_words_from_any_guide(knowledge_base):
+    retriever = Retriever(knowledge_base.documents)
+    assert retriever.knows("arthritis")
+    assert retriever.knows("Walking")  # stemmed and lower-cased before the lookup
+    assert not retriever.knows("stairs")

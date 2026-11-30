@@ -41,12 +41,16 @@ CONFIDENCE_WEIGHTS = {
     "care_coverage": 0.30,
     "checks_passed": 0.20,
 }
-STRONG_RETRIEVAL_SIMILARITY = 0.25  # a routine guide matching this well counts as a full match
+STRONG_RETRIEVAL_SIMILARITY = 0.40  # a routine guide matching this well counts as a full match
+PENALTY_PER_UNRECOGNIZED_WORD = 0.10
+MAX_UNRECOGNIZED_PENALTY = 0.40
+UNRECOGNIZED_WORDS_THAT_MATTER = 2  # one stray word is ignored; two or more get a warning and a cap
 PENALTY_PER_REVISION = 0.03
 MAX_REVISION_PENALTY = 0.09
 CAP_WHEN_A_CHECK_FAILED = 0.45
 CAP_WHEN_AGE_WAS_ASSUMED = 0.70
 CAP_WHEN_SEVERAL_PETS = 0.60
+CAP_WHEN_WORDS_WERE_NOT_RECOGNIZED = 0.70
 HIGH_CONFIDENCE = 0.75
 MEDIUM_CONFIDENCE = 0.50
 
@@ -369,6 +373,10 @@ def score_confidence(
         request_understanding -= 0.15
     if parsed.mentions_several_pets:
         request_understanding -= 0.25
+    # Words nothing in the system understood may be the most important part of the request.
+    request_understanding -= min(
+        len(parsed.unrecognized_words) * PENALTY_PER_UNRECOGNIZED_WORD, MAX_UNRECOGNIZED_PENALTY
+    )
     request_understanding = max(request_understanding, 0.0)
 
     # --- How well the routine guide matched the request.
@@ -397,6 +405,9 @@ def score_confidence(
     if spec.age_was_assumed:
         value = min(value, CAP_WHEN_AGE_WAS_ASSUMED)
         caps_applied.append("the pet's age was assumed")
+    if len(parsed.unrecognized_words) >= UNRECOGNIZED_WORDS_THAT_MATTER:
+        value = min(value, CAP_WHEN_WORDS_WERE_NOT_RECOGNIZED)
+        caps_applied.append("some words were not recognized")
 
     value = round(max(0.0, min(1.0, value)), 2)
     if value >= HIGH_CONFIDENCE:

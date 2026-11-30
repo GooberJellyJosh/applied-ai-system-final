@@ -103,6 +103,10 @@ class Retriever:
         }
         self.document_vectors = [self._weigh(term_counts) for term_counts in document_term_counts]
 
+    def knows(self, word: str) -> bool:
+        """True when the word, after stemming, appears anywhere in the knowledge base."""
+        return stem(word.lower()) in self.inverse_document_frequency
+
     def _weigh(self, term_counts: Counter[str]) -> dict[str, float]:
         """Turn raw term counts into a TF-IDF vector."""
         total_terms = sum(term_counts.values())
