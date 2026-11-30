@@ -126,12 +126,15 @@ def write_standard_summary(response: AdvisorResponse) -> str:
     return " ".join(sentences)
 
 
-def _checklist_task_line(planned: PlannedTask) -> str:
+def _checklist_task_line(planned: PlannedTask, planned_pet_name: str) -> str:
     """Write one checklist line, shortening the task name if the line would be too long."""
     prefix = f"[ ] {planned.task.time} "
     suffix = f" ({planned.task.duration_minutes} min)"
     room_for_name = CHECKLIST_MAX_LINE_LENGTH - len(prefix) - len(suffix)
     task_name = planned.task.description
+    # The header names one pet, so a task that belongs to another pet says whose it is.
+    if planned.task.pet_name != planned_pet_name:
+        task_name = f"{planned.task.pet_name}: {task_name}"
     if len(task_name) > room_for_name:
         task_name = task_name[: room_for_name - 3].rstrip() + "..."
     return f"{prefix}{task_name}{suffix}"
@@ -142,7 +145,7 @@ def write_checklist(response: AdvisorResponse) -> str:
     spec = response.spec
     lines = [f"{spec.plan_date:%a %b %d} FOR {spec.pet_name}".upper()]
 
-    task_lines = [_checklist_task_line(planned) for planned in response.scheduled]
+    task_lines = [_checklist_task_line(planned, spec.pet_name) for planned in response.scheduled]
     if len(task_lines) > CHECKLIST_MAX_TASK_LINES:
         # Keep the list short enough to read at a glance and say how many were cut.
         hidden_count = len(task_lines) - (CHECKLIST_MAX_TASK_LINES - 1)

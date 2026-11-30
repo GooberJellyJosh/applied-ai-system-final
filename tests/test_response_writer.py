@@ -116,6 +116,14 @@ def test_long_checklist_is_cut_to_the_line_limit(household_advisor):
     assert check_checklist_rules(response.summary) == []
 
 
+def test_checklist_says_whose_task_it_is_when_it_belongs_to_another_pet(household_advisor):
+    checklist = ask(household_advisor, "Plan Luna's day. I have 3 hours.", style=CHECKLIST_STYLE).summary
+    assert checklist.startswith("TUE DEC 01 FOR LUNA")
+    assert "[ ] 07:30 Mochi: Morning walk (30 min)" in checklist
+    assert "[ ] 07:15 Thyroid pill (5 min)" in checklist  # Luna's own task has no name in front
+    assert check_checklist_rules(checklist) == []
+
+
 def test_long_task_names_are_shortened_to_fit_the_line(advisor):
     response = ask(advisor, "My 10 year old dog has arthritis. I have 3 hours.")
     joint_check = next(planned for planned in response.scheduled if planned.need_id == "joint-care")
