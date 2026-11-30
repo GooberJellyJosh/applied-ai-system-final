@@ -113,6 +113,12 @@ record 08_known_failures.txt "$PYTHON" -m src.main --date "$FIXED_DATE" \
 record 08_known_failures.txt "$PYTHON" -m src.main --date "$FIXED_DATE" \
     --ask "I do not think my 5 year old dog is overweight. I have 3 hours." --style checklist
 
+# 11. Traces for requests that end without a plan. Recorded here so the log excerpt ends with sample 9.
+start 11_refusal_traces.txt
+record 11_refusal_traces.txt "$PYTHON" -m src.main --date "$FIXED_DATE" --ask "My dog ate a whole bar of chocolate, plan his day" --trace
+record 11_refusal_traces.txt "$PYTHON" -m src.main --date "$FIXED_DATE" --ask "Plan my hamster's day" --trace
+record 11_refusal_traces.txt "$PYTHON" -m src.main --date "$FIXED_DATE" --ask "What is the capital of France?" --trace
+
 # 9. Every tool call for one request, for ai_interactions.md.
 start 09_full_tool_trace.txt
 record 09_full_tool_trace.txt "$PYTHON" -m src.main --date "$FIXED_DATE" --household "$HOUSEHOLD" \

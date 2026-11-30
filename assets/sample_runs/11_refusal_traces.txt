@@ -1,0 +1,41 @@
+$ python -m src.main --date 2026-11-30 --ask "My dog ate a whole bar of chocolate, plan his day" --trace
+Request: My dog ate a whole bar of chocolate, plan his day
+Status: emergency
+
+This sounds like an emergency, so I am not going to plan a schedule. Call your
+veterinarian or the nearest emergency animal hospital right now. (You wrote: "ate a
+whole bar of chocolate".)
+
+Trace:
+  1. GUARDRAIL: request stopped (emergency_wording)
+
+$ python -m src.main --date 2026-11-30 --ask "Plan my hamster's day" --trace
+Request: Plan my hamster's day
+Status: unsupported
+
+I do not have a care guide for a hamster yet, so I am not going to guess. I can plan for
+dogs, cats and rabbits.
+
+Trace:
+  1. GUARDRAIL: request accepted
+  2. PARSE: pet=unnamed, species=None, life_stage=None, age_months=None,
+     care_minutes=None, day=2026-11-30
+  3. RETRIEVE: routine:dog-adult (0.19), routine:dog-young (0.12), situation:workday
+     (0.11), routine:cat-young (0.09), routine:cat-senior (0.09)
+  4. PLAN: no guide for 'hamster', declining
+
+$ python -m src.main --date 2026-11-30 --ask "What is the capital of France?" --trace
+Request: What is the capital of France?
+Status: off_topic
+
+I can only help plan daily care for a dog, cat or rabbit, so I am not going to guess at
+this one. Try something like "Plan tomorrow for my 4 month old puppy. I have 90
+minutes."
+
+Trace:
+  1. GUARDRAIL: request accepted
+  2. PARSE: pet=unnamed, species=None, life_stage=None, age_months=None,
+     care_minutes=None, day=2026-11-30, unrecognized=['capital', 'france']
+  3. RETRIEVE: no documents matched
+  4. PLAN: the request is not about pet care, declining to guess
+

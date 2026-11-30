@@ -633,16 +633,27 @@ The last lines of [10_log_excerpt.txt](assets/sample_runs/10_log_excerpt.txt):
 
 ```text
 $ tail -n 14 logs/pawpal_advisor.log
-  ... (first ten lines left out here)
+  ... (first line left out here)
+2026-11-30 12:00:00,000 | INFO    | REQUEST 'My dog ate a whole bar of chocolate, plan his day'
+2026-11-30 12:00:00,000 | WARNING | GUARDRAIL stopped request: emergency_wording
+2026-11-30 12:00:00,000 | INFO    | RESULT status=emergency confidence=n/a revisions=0
+2026-11-30 12:00:00,000 | INFO    | REQUEST "Plan my hamster's day"
+2026-11-30 12:00:00,000 | INFO    | DECLINED unsupported
+2026-11-30 12:00:00,000 | INFO    | RESULT status=unsupported confidence=n/a revisions=0
+2026-11-30 12:00:00,000 | INFO    | REQUEST 'What is the capital of France?'
+2026-11-30 12:00:00,000 | INFO    | DECLINED off_topic
+2026-11-30 12:00:00,000 | INFO    | RESULT status=off_topic confidence=n/a revisions=0
 2026-11-30 12:00:00,000 | INFO    | REQUEST 'What does Luna need today? I work 9 to 5.'
 2026-11-30 12:00:00,000 | INFO    | REVISE round 1: moved 'Breakfast' from 07:30 to 07:25 because it overlapped 'Morning walk'; moved 'Fresh water' from 07:45 to 07:20 because it overlapped 'Morning walk'; moved 'Dinner' from 18:00 to 17:55 because it overlapped 'Evening play session'; moved 'Comfort and appetite check' from 09:00 to 08:55 because it was inside blocked hours 09:00-17:00 (nothing is scheduled while the owner is out); could not place 'Lunch' (12:30) because it was inside blocked hours 09:00-17:00 (nothing is scheduled while the owner is out)
 2026-11-30 12:00:00,000 | WARNING | CHECKS still failing: essential_care_fits
 2026-11-30 12:00:00,000 | INFO    | RESULT status=partial confidence=0.45 revisions=1
 ```
 
-The timestamps in the recorded file are replaced with a fixed value so the file does not
-change every time it is recorded. An unexpected error is logged with its stack trace,
-and the owner sees "Something went wrong while planning, so no plan was made."
+Guardrail stops are logged as warnings, and so are checks that still fail after
+revision. The timestamps in the recorded file are replaced with a fixed value so the
+file does not change every time it is recorded. An unexpected error is logged with its
+stack trace, and the owner sees "Something went wrong while planning, so no plan was
+made."
 
 ---
 
