@@ -29,15 +29,15 @@ def task_rows(tasks: list[Task]) -> list[dict]:
     """Turn tasks into rows for st.table / st.dataframe."""
     return [
         {
-            "Time": f"{t.time}–{t.end_time}",
-            "Pet": t.pet_name,
-            "Task": t.description,
-            "Min": t.duration_minutes,
-            "Priority": PRIORITY_ICON[t.priority],
-            "Repeats": t.frequency,
-            "Status": "✅ done" if t.completed else "⏳ pending",
+            "Time": f"{task.time}–{task.end_time}",
+            "Pet": task.pet_name,
+            "Task": task.description,
+            "Min": task.duration_minutes,
+            "Priority": PRIORITY_ICON[task.priority],
+            "Repeats": task.frequency,
+            "Status": "✅ done" if task.completed else "⏳ pending",
         }
-        for t in tasks
+        for task in tasks
     ]
 
 
@@ -147,10 +147,10 @@ with st.sidebar:
 # --- Add a pet -----------------------------------------------------------
 with st.expander("➕ Add a pet", expanded=not owner.pets):
     with st.form("add_pet", clear_on_submit=True):
-        col1, col2, col3 = st.columns(3)
-        pet_name = col1.text_input("Pet name")
-        species = col2.selectbox("Species", ["dog", "cat", "other"])
-        age = col3.number_input("Age", min_value=0, max_value=40, value=1)
+        name_column, species_column, age_column = st.columns(3)
+        pet_name = name_column.text_input("Pet name")
+        species = species_column.selectbox("Species", ["dog", "cat", "other"])
+        age = age_column.number_input("Age", min_value=0, max_value=40, value=1)
         if st.form_submit_button("Add pet"):
             if not pet_name.strip():
                 st.error("Please enter a pet name.")
@@ -159,8 +159,8 @@ with st.expander("➕ Add a pet", expanded=not owner.pets):
                     owner.add_pet(Pet(pet_name.strip(), species, int(age)))
                     save()
                     st.success(f"Added {pet_name.strip()}!")
-                except ValueError as e:
-                    st.error(str(e))
+                except ValueError as error:
+                    st.error(str(error))
 
 # --- Ask the care advisor ---------------------------------------------------
 st.subheader("💬 Ask the care advisor")
@@ -196,16 +196,16 @@ if not owner.pets:
 # --- Schedule a task -----------------------------------------------------
 with st.expander("🗓️ Schedule a task", expanded=True):
     with st.form("add_task", clear_on_submit=True):
-        col1, col2 = st.columns(2)
-        target = col1.selectbox("Pet", [p.name for p in owner.pets])
-        title = col2.text_input("Task", value="Morning walk")
-        col3, col4, col5 = st.columns(3)
-        task_day = col3.date_input("Date", value=date.today())
-        time_value = col4.time_input("Time")
-        duration = col5.number_input("Duration (min)", min_value=1, max_value=240, value=20)
-        col6, col7 = st.columns(2)
-        priority = col6.selectbox("Priority", ["low", "medium", "high"], index=2)
-        frequency = col7.selectbox("Repeats", ["once", "daily", "weekly"])
+        pet_column, task_column = st.columns(2)
+        target = pet_column.selectbox("Pet", [pet.name for pet in owner.pets])
+        title = task_column.text_input("Task", value="Morning walk")
+        date_column, time_column, duration_column = st.columns(3)
+        task_day = date_column.date_input("Date", value=date.today())
+        time_value = time_column.time_input("Time")
+        duration = duration_column.number_input("Duration (min)", min_value=1, max_value=240, value=20)
+        priority_column, repeat_column = st.columns(2)
+        priority = priority_column.selectbox("Priority", ["low", "medium", "high"], index=2)
+        frequency = repeat_column.selectbox("Repeats", ["once", "daily", "weekly"])
         if st.form_submit_button("Add task"):
             if not title.strip():
                 st.error("Please enter a task name.")
@@ -215,7 +215,12 @@ with st.expander("🗓️ Schedule a task", expanded=True):
                 owner.get_pet(target).add_task(new_task)
                 save()
                 st.success(f"Scheduled '{new_task.description}' for {target} at {new_task.time}.")
-                clashes = [w for w in scheduler.detect_conflicts() if f"'{new_task.description}'" in w]
+                # Only show the conflicts that involve the task that was just added.
+                clashes = [
+                    conflict_warning
+                    for conflict_warning in scheduler.detect_conflicts()
+                    if f"'{new_task.description}'" in conflict_warning
+                ]
                 for warning in clashes:
                     st.warning(f"Heads up: {warning}")
 
@@ -230,11 +235,11 @@ st.divider()
 
 # --- Schedule view -------------------------------------------------------
 st.subheader("📋 Schedule")
-col1, col2, col3, col4 = st.columns(4)
-view_day = col1.date_input("Day", value=date.today(), key="view_day")
-pet_filter = col2.selectbox("Show pet", ["All pets"] + [p.name for p in owner.pets])
-status_filter = col3.selectbox("Status", ["All", "Pending", "Done"])
-sort_mode = col4.selectbox("Sort by", ["Time", "Priority"])
+day_column, pet_filter_column, status_filter_column, sort_column = st.columns(4)
+view_day = day_column.date_input("Day", value=date.today(), key="view_day")
+pet_filter = pet_filter_column.selectbox("Show pet", ["All pets"] + [pet.name for pet in owner.pets])
+status_filter = status_filter_column.selectbox("Status", ["All", "Pending", "Done"])
+sort_mode = sort_column.selectbox("Sort by", ["Time", "Priority"])
 
 day_tasks = scheduler.get_todays_tasks(view_day)
 shown = scheduler.filter_tasks(
@@ -260,7 +265,7 @@ else:
 # --- Complete a task -----------------------------------------------------
 pending = scheduler.filter_tasks(day_tasks, completed=False)
 if pending:
-    labels = {f"{t.time} · {t.pet_name} · {t.description}": t for t in pending}
+    labels = {f"{task.time} · {task.pet_name} · {task.description}": task for task in pending}
 
     def complete_selected() -> None:
         task = labels[st.session_state.task_to_complete]
@@ -271,9 +276,9 @@ if pending:
             msg += f" Next {task.frequency} occurrence scheduled for {upcoming.due_date:%a %b %d}."
         st.session_state.flash = msg
 
-    col1, col2 = st.columns([3, 1], vertical_alignment="bottom")
-    col1.selectbox("Mark a task complete", list(labels), key="task_to_complete")
-    col2.button("✅ Complete", on_click=complete_selected)
+    task_select_column, complete_button_column = st.columns([3, 1], vertical_alignment="bottom")
+    task_select_column.selectbox("Mark a task complete", list(labels), key="task_to_complete")
+    complete_button_column.button("✅ Complete", on_click=complete_selected)
 
 if "flash" in st.session_state:
     st.success(st.session_state.pop("flash"))
@@ -291,15 +296,15 @@ if st.button("Generate plan", type="primary"):
     if not plan.scheduled and not plan.skipped:
         st.info("Nothing pending for this day.")
     else:
-        m1, m2, m3 = st.columns(3)
-        m1.metric("Tasks planned", len(plan.scheduled))
-        m2.metric("Minutes used", f"{plan.minutes_used}/{plan.minutes_available}")
-        m3.metric("Skipped", len(plan.skipped))
+        planned_metric, minutes_metric, skipped_metric = st.columns(3)
+        planned_metric.metric("Tasks planned", len(plan.scheduled))
+        minutes_metric.metric("Minutes used", f"{plan.minutes_used}/{plan.minutes_available}")
+        skipped_metric.metric("Skipped", len(plan.skipped))
         if plan.scheduled:
             st.table(task_rows(plan.scheduled))
         if plan.skipped:
             st.warning(
-                "Not enough time for: " + ", ".join(f"{t.pet_name}'s {t.description}" for t in plan.skipped)
+                "Not enough time for: " + ", ".join(f"{task.pet_name}'s {task.description}" for task in plan.skipped)
                 + ". Raise your available time in the sidebar or reschedule them."
             )
         with st.expander("Why this plan?"):

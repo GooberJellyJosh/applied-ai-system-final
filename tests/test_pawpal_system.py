@@ -12,10 +12,10 @@ DAY = date(2026, 11, 2)
 @pytest.fixture
 def owner():
     """An owner with two pets and no tasks."""
-    o = Owner("Jordan", available_minutes=60)
-    o.add_pet(Pet("Mochi", "dog", 3))
-    o.add_pet(Pet("Luna", "cat", 5))
-    return o
+    new_owner = Owner("Jordan", available_minutes=60)
+    new_owner.add_pet(Pet("Mochi", "dog", 3))
+    new_owner.add_pet(Pet("Luna", "cat", 5))
+    return new_owner
 
 
 @pytest.fixture
@@ -75,7 +75,7 @@ def test_owner_rejects_duplicate_pet_names(owner):
 def test_owner_collects_tasks_from_all_pets(owner):
     add(owner, "Mochi", "Walk", "08:00")
     add(owner, "Luna", "Feed", "09:00")
-    assert {t.description for t in owner.get_all_tasks()} == {"Walk", "Feed"}
+    assert {task.description for task in owner.get_all_tasks()} == {"Walk", "Feed"}
 
 
 # --- Sorting ---------------------------------------------------------------
@@ -86,13 +86,13 @@ def test_sort_by_time_returns_chronological_order(owner, scheduler):
     add(owner, "Mochi", "Lunch", "12:30")
     add(owner, "Luna", "Late morning", "10:00")
     result = scheduler.sort_by_time(owner.get_all_tasks())
-    assert [t.time for t in result] == ["07:15", "10:00", "12:30", "18:00"]
+    assert [task.time for task in result] == ["07:15", "10:00", "12:30", "18:00"]
 
 
 def test_sort_by_time_orders_by_date_before_time(owner, scheduler):
     add(owner, "Mochi", "Tomorrow early", "06:00", day=DAY + timedelta(days=1))
     add(owner, "Mochi", "Today late", "21:00")
-    assert [t.description for t in scheduler.sort_by_time(owner.get_all_tasks())] == [
+    assert [task.description for task in scheduler.sort_by_time(owner.get_all_tasks())] == [
         "Today late",
         "Tomorrow early",
     ]
@@ -104,13 +104,13 @@ def test_sort_by_priority_then_time(owner, scheduler):
     add(owner, "Luna", "High early", "09:00", priority="high")
     add(owner, "Luna", "Medium", "08:00", priority="medium")
     result = scheduler.sort_by_priority(owner.get_all_tasks())
-    assert [t.description for t in result] == ["High early", "High late", "Medium", "Low"]
+    assert [task.description for task in result] == ["High early", "High late", "Medium", "Low"]
 
 
 def test_todays_tasks_only_includes_that_day(owner, scheduler):
     add(owner, "Mochi", "Today", "08:00")
     add(owner, "Mochi", "Tomorrow", "08:00", day=DAY + timedelta(days=1))
-    assert [t.description for t in scheduler.get_todays_tasks(DAY)] == ["Today"]
+    assert [task.description for task in scheduler.get_todays_tasks(DAY)] == ["Today"]
 
 
 def test_pet_with_no_tasks_gives_empty_schedule(scheduler):
@@ -123,7 +123,7 @@ def test_pet_with_no_tasks_gives_empty_schedule(scheduler):
 def test_filter_by_pet_name_is_case_insensitive(owner, scheduler):
     add(owner, "Mochi", "Walk", "08:00")
     add(owner, "Luna", "Feed", "09:00")
-    assert [t.description for t in scheduler.filter_tasks(pet_name="luna")] == ["Feed"]
+    assert [task.description for task in scheduler.filter_tasks(pet_name="luna")] == ["Feed"]
 
 
 def test_filter_by_completion_status(owner, scheduler):
@@ -131,7 +131,7 @@ def test_filter_by_completion_status(owner, scheduler):
     add(owner, "Mochi", "Feed", "09:00")
     done.mark_complete()
     assert scheduler.filter_tasks(completed=True) == [done]
-    assert [t.description for t in scheduler.filter_tasks(completed=False)] == ["Feed"]
+    assert [task.description for task in scheduler.filter_tasks(completed=False)] == ["Feed"]
 
 
 def test_filter_combines_pet_and_status(owner, scheduler):
@@ -139,7 +139,7 @@ def test_filter_combines_pet_and_status(owner, scheduler):
     add(owner, "Mochi", "Feed", "09:00")
     add(owner, "Luna", "Brush", "10:00")
     result = scheduler.filter_tasks(pet_name="Mochi", completed=False)
-    assert [t.description for t in result] == ["Feed"]
+    assert [task.description for task in result] == ["Feed"]
 
 
 def test_filter_unknown_pet_returns_empty(owner, scheduler):
@@ -243,8 +243,8 @@ def test_daily_plan_keeps_high_priority_within_budget(owner, scheduler):
     add(owner, "Luna", "Pill", "09:00", minutes=20, priority="high")
     plan = scheduler.generate_daily_plan(DAY)  # budget is 60 min
 
-    assert [t.description for t in plan.scheduled] == ["Walk", "Pill"]  # time order
-    assert [t.description for t in plan.skipped] == ["Brush"]
+    assert [task.description for task in plan.scheduled] == ["Walk", "Pill"]  # time order
+    assert [task.description for task in plan.skipped] == ["Brush"]
     assert plan.minutes_used == 50
     assert len(plan.reasons) == 3
 
@@ -285,5 +285,5 @@ def test_json_round_trip_preserves_data(owner, tmp_path):
 
     assert loaded.name == "Jordan"
     assert loaded.available_minutes == 60
-    assert [p.name for p in loaded.pets] == ["Mochi", "Luna"]
-    assert [t.to_dict() for t in loaded.get_all_tasks()] == [t.to_dict() for t in owner.get_all_tasks()]
+    assert [pet.name for pet in loaded.pets] == ["Mochi", "Luna"]
+    assert [task.to_dict() for task in loaded.get_all_tasks()] == [task.to_dict() for task in owner.get_all_tasks()]

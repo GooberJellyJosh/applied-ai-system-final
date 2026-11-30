@@ -93,8 +93,8 @@ def test_every_scheduled_task_cites_a_guide_that_was_used(advisor):
 def test_same_request_gives_the_same_plan_twice(advisor):
     first = ask(advisor, "Plan tomorrow for Biscuit, my 4 month old puppy. I have 90 minutes.")
     second = ask(advisor, "Plan tomorrow for Biscuit, my 4 month old puppy. I have 90 minutes.")
-    assert [(p.task.time, p.task.description, p.task.duration_minutes) for p in first.scheduled] == [
-        (p.task.time, p.task.description, p.task.duration_minutes) for p in second.scheduled
+    assert [(planned.task.time, planned.task.description, planned.task.duration_minutes) for planned in first.scheduled] == [
+        (planned.task.time, planned.task.description, planned.task.duration_minutes) for planned in second.scheduled
     ]
     assert first.confidence.value == second.confidence.value
 

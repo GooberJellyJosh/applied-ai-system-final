@@ -14,11 +14,11 @@ def print_schedule(title: str, tasks: list[Task]) -> None:
         return
     print(f"  {'Date':<6} {'Time':<6} {'Pet':<6} {'Task':<20} {'Min':>4}  {'Priority':<9} Done")
     print("  " + "-" * 64)
-    for t in tasks:
-        done = "✓" if t.completed else "·"
+    for task in tasks:
+        done = "✓" if task.completed else "·"
         print(
-            f"  {t.due_date:%m/%d}  {t.time:<6} {t.pet_name:<6} {t.description:<20} "
-            f"{t.duration_minutes:>4}  {PRIORITY_ICON[t.priority]} {t.priority:<6} {done}"
+            f"  {task.due_date:%m/%d}  {task.time:<6} {task.pet_name:<6} {task.description:<20} "
+            f"{task.duration_minutes:>4}  {PRIORITY_ICON[task.priority]} {task.priority:<6} {done}"
         )
 
 
@@ -49,7 +49,7 @@ def main() -> None:
     for warning in scheduler.detect_conflicts() or ["No conflicts found."]:
         print(f"  ⚠️  {warning}")
 
-    walk = next(t for t in mochi.tasks if t.description == "Morning walk")
+    walk = next(task for task in mochi.tasks if task.description == "Morning walk")
     upcoming = scheduler.mark_task_complete(walk)
     print(f"\nMarked '{walk.description}' complete → next one auto-created for {upcoming.due_date:%a %b %d}.")
     print_schedule("Filter: completed tasks", scheduler.filter_tasks(completed=True))

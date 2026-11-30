@@ -279,7 +279,7 @@ def run_checks(spec: CarePlanSpec, toolbox: SchedulerToolbox, daily_plan: DailyP
         CheckResult(
             EVERY_TASK_CITES_A_GUIDE,
             not uncited,
-            "every task cites a guide" if not uncited else "no source for: " + ", ".join(p.label for p in uncited),
+            "every task cites a guide" if not uncited else "no source for: " + ", ".join(planned.label for planned in uncited),
         )
     )
 

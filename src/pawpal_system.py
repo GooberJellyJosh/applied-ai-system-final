@@ -117,7 +117,7 @@ class Pet:
             "name": self.name,
             "species": self.species,
             "age": self.age,
-            "tasks": [t.to_dict() for t in self.tasks],
+            "tasks": [task.to_dict() for task in self.tasks],
         }
 
     @classmethod
@@ -160,7 +160,7 @@ class Owner:
         data = {
             "name": self.name,
             "available_minutes": self.available_minutes,
-            "pets": [p.to_dict() for p in self.pets],
+            "pets": [pet.to_dict() for pet in self.pets],
         }
         Path(path).write_text(json.dumps(data, indent=2))
 
@@ -195,7 +195,7 @@ class Scheduler:
     def get_todays_tasks(self, day: date | None = None) -> list[Task]:
         """Return all tasks due on `day` (defaults to today), sorted by time."""
         day = day or date.today()
-        return self.sort_by_time([t for t in self.owner.get_all_tasks() if t.due_date == day])
+        return self.sort_by_time([task for task in self.owner.get_all_tasks() if task.due_date == day])
 
     # --- Sorting -----------------------------------------------------------
 
@@ -206,11 +206,11 @@ class Scheduler:
         is chronological. Python's sort is stable, so tasks at the same time keep
         the order they were added in.
         """
-        return sorted(tasks, key=lambda t: (t.due_date, t.time))
+        return sorted(tasks, key=lambda task: (task.due_date, task.time))
 
     def sort_by_priority(self, tasks: list[Task]) -> list[Task]:
         """Return tasks with high priority first, breaking ties by time."""
-        return sorted(tasks, key=lambda t: (PRIORITY_RANK[t.priority], t.due_date, t.time))
+        return sorted(tasks, key=lambda task: (PRIORITY_RANK[task.priority], task.due_date, task.time))
 
     # --- Filtering ---------------------------------------------------------
 
@@ -227,10 +227,10 @@ class Scheduler:
         """
         tasks = self.owner.get_all_tasks() if tasks is None else tasks
         return [
-            t
-            for t in tasks
-            if (pet_name is None or t.pet_name.lower() == pet_name.lower())
-            and (completed is None or t.completed == completed)
+            task
+            for task in tasks
+            if (pet_name is None or task.pet_name.lower() == pet_name.lower())
+            and (completed is None or task.completed == completed)
         ]
 
     # --- Recurring tasks ---------------------------------------------------
@@ -262,10 +262,10 @@ class Scheduler:
         tasks are ignored. This never raises; an empty list means no conflicts.
         """
         tasks = self.owner.get_all_tasks() if tasks is None else tasks
-        pending = self.sort_by_time([t for t in tasks if not t.completed])
+        pending = self.sort_by_time([task for task in tasks if not task.completed])
         warnings = []
-        for i, first in enumerate(pending):
-            for second in pending[i + 1:]:
+        for first_index, first in enumerate(pending):
+            for second in pending[first_index + 1:]:
                 if second.due_date != first.due_date or second.start_minutes >= first.end_minutes:
                     break  # sorted by start, so nothing later can overlap `first`
                 who = (
@@ -295,7 +295,7 @@ class Scheduler:
         Returns None if the day is full.
         """
         day = day or date.today()
-        busy = [t for t in self.get_todays_tasks(day) if not t.completed]
+        busy = [task for task in self.get_todays_tasks(day) if not task.completed]
         cursor = _to_minutes(earliest)
         for task in busy:
             if task.start_minutes - cursor >= duration_minutes:
@@ -315,7 +315,7 @@ class Scheduler:
         """
         day = day or date.today()
         budget = self.owner.available_minutes
-        pending = [t for t in self.get_todays_tasks(day) if not t.completed]
+        pending = [task for task in self.get_todays_tasks(day) if not task.completed]
         scheduled, skipped, reasons = [], [], []
         used = 0
         for task in self.sort_by_priority(pending):

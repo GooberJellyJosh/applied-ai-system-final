@@ -224,8 +224,8 @@ def summarize(results: list[CaseResult]) -> dict:
         passed_and_total = by_category.setdefault(result.category, [0, 0])
         passed_and_total[0] += int(result.passed)
         passed_and_total[1] += 1
-    confidences_when_passed = [r.confidence for r in results if r.passed and r.confidence is not None]
-    confidences_when_failed = [r.confidence for r in results if not r.passed and r.confidence is not None]
+    confidences_when_passed = [result.confidence for result in results if result.passed and result.confidence is not None]
+    confidences_when_failed = [result.confidence for result in results if not result.passed and result.confidence is not None]
     return {
         "total": len(results),
         "passed": sum(1 for result in results if result.passed),
@@ -287,8 +287,8 @@ def format_report(results: list[CaseResult], sources: tuple[str, ...], baseline:
         )
         # Show exactly which cases the extra knowledge sources are responsible for.
         baseline_passed_ids = {result.case_id for result in baseline if result.passed}
-        gained = [r.case_id for r in results if r.passed and r.case_id not in baseline_passed_ids]
-        lost = [r.case_id for r in results if not r.passed and r.case_id in baseline_passed_ids]
+        gained = [result.case_id for result in results if result.passed and result.case_id not in baseline_passed_ids]
+        lost = [result.case_id for result in results if not result.passed and result.case_id in baseline_passed_ids]
         lines.append(f"  Passed only with the full knowledge base ({len(gained)}): {', '.join(gained) or 'none'}")
         lines.append(f"  Passed only by the baseline ({len(lost)}): {', '.join(lost) or 'none'}")
     return "\n".join(lines)
