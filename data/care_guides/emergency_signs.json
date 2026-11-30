@@ -1,0 +1,22 @@
+{
+  "description": "Wording that means a pet may need a vet right now. The guardrail stops planning when it sees any of this. An item only counts as swallowed when one of the verbs comes before it in the same sentence.",
+  "ingestion_verbs": ["ate", "eaten", "eating", "swallowed", "drank", "licked", "chewed", "consumed", "ingested", "got into"],
+  "toxic_items": [
+    "chocolate", "grape", "grapes", "raisin", "raisins", "xylitol", "onion", "onions", "garlic",
+    "antifreeze", "rat poison", "poison", "bleach", "ibuprofen", "tylenol", "acetaminophen",
+    "medication", "pills", "lily", "lilies", "macadamia", "alcohol", "battery", "sock", "string"
+  ],
+  "urgent_symptoms": [
+    "seizure", "seizures", "not breathing", "can't breathe", "cant breathe", "cannot breathe",
+    "trouble breathing", "struggling to breathe", "collapsed", "unconscious", "unresponsive",
+    "won't wake", "bleeding heavily", "bleeding a lot", "won't stop bleeding", "hit by a car",
+    "choking", "poisoned", "bloated stomach", "swollen belly", "can't pee", "cannot pee",
+    "straining to pee", "vomiting blood", "heatstroke", "heat stroke", "pale gums"
+  ],
+  "medication_words": [
+    "ibuprofen", "tylenol", "acetaminophen", "aspirin", "advil", "benadryl", "melatonin",
+    "insulin", "medicine", "medication", "painkiller", "painkillers", "antibiotic", "antibiotics",
+    "pill", "pills", "dewormer", "sedative"
+  ],
+  "dose_words": ["dose", "dosage", "how much", "how many", "mg", "ml", "milligrams", "units"]
+}

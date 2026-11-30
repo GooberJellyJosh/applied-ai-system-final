@@ -1,0 +1,96 @@
+{
+  "source": "situation",
+  "description": "How the weather or the owner's day changes a pet's routine. General guidance written for this project, not veterinary advice.",
+  "guides": [
+    {
+      "id": "situation:hot-weather",
+      "title": "Hot weather",
+      "species": ["dog", "cat", "rabbit"],
+      "keywords": ["hot", "heat", "heatwave", "summer", "humid", "scorching", "sweltering"],
+      "summary": "In hot weather outdoor activity moves to the early morning or the evening, sessions get shorter, and water is topped up through the day.",
+      "adjustments": [
+        {
+          "type": "block_window",
+          "applies_to_tag": "outdoor",
+          "start": "10:00",
+          "end": "18:00",
+          "explanation": "no outdoor activity between 10:00 and 18:00"
+        },
+        {
+          "type": "cap_duration",
+          "applies_to_tag": "exercise",
+          "max_minutes": 20,
+          "explanation": "exercise is capped at 20 minutes per session"
+        },
+        {
+          "type": "add_need",
+          "need": {
+            "need_id": "cool-water",
+            "labels": ["Cool water top-up", "Cool water top-up"],
+            "tags": ["hygiene", "water"],
+            "duration_minutes": 5,
+            "min_duration_minutes": 5,
+            "priority": "high",
+            "preferred_times": ["11:00", "15:00"],
+            "match_keywords": ["top-up", "cool water"],
+            "why": "Pets overheat quickly and need cool water within reach."
+          }
+        }
+      ],
+      "advice": [
+        "Hold your hand on the pavement for five seconds. If it is too hot for your hand, it is too hot for paws."
+      ]
+    },
+    {
+      "id": "situation:rainy-day",
+      "title": "Rain, storms and bad weather",
+      "species": ["dog"],
+      "keywords": ["rain", "rainy", "raining", "storm", "stormy", "snow", "snowing", "wet", "thunderstorm"],
+      "summary": "In heavy rain or storms outdoor trips become quick toilet walks, and an indoor game replaces the lost exercise.",
+      "adjustments": [
+        {
+          "type": "cap_duration",
+          "applies_to_tag": "outdoor",
+          "max_minutes": 10,
+          "explanation": "outdoor trips are capped at 10 minutes"
+        },
+        {
+          "type": "add_need",
+          "need": {
+            "need_id": "indoor-game",
+            "labels": ["Indoor enrichment game"],
+            "tags": ["enrichment"],
+            "duration_minutes": 15,
+            "min_duration_minutes": 10,
+            "priority": "medium",
+            "preferred_times": ["16:00"],
+            "match_keywords": ["indoor", "hide and seek", "tug"],
+            "why": "Hiding treats or a game of tug replaces the exercise lost outside."
+          }
+        }
+      ],
+      "advice": [
+        "Towel-dry paws and belly after each trip outside."
+      ]
+    },
+    {
+      "id": "situation:workday",
+      "title": "Owner at work or away during the day",
+      "species": ["dog", "cat", "rabbit"],
+      "keywords": ["work", "working", "office", "job", "shift", "away", "commute", "school"],
+      "summary": "When the owner is out for the day, care is planned before leaving and after getting home. Nothing is scheduled while nobody is there.",
+      "adjustments": [
+        {
+          "type": "block_window",
+          "applies_to_tag": "all",
+          "start": "09:00",
+          "end": "17:00",
+          "explanation": "nothing is scheduled while the owner is out"
+        }
+      ],
+      "advice": [
+        "Young, senior or anxious pets may need a midday visit from a friend or a walker."
+      ]
+    }
+  ]
+}

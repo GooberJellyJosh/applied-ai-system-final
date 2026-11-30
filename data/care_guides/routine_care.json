@@ -1,0 +1,508 @@
+{
+  "source": "routine",
+  "description": "Everyday care routines by species and life stage. General guidance written for this project, not veterinary advice.",
+  "guides": [
+    {
+      "id": "routine:dog-young",
+      "title": "Daily routine for a puppy",
+      "species": ["dog"],
+      "life_stages": ["young"],
+      "summary": "A puppy under twelve months needs small frequent meals, a potty break every few hours, short walks that grow with age, and brief training sessions. A common rule is five minutes of walking per month of age, twice a day.",
+      "care_needs": [
+        {
+          "need_id": "meal",
+          "labels": ["Breakfast", "Lunch", "Dinner"],
+          "tags": ["meal"],
+          "duration_minutes": 10,
+          "min_duration_minutes": 10,
+          "priority": "high",
+          "preferred_times": ["07:30", "12:30", "18:00"],
+          "match_keywords": ["breakfast", "lunch", "dinner", "meal", "feed", "food"],
+          "why": "Puppies need three small meals a day."
+        },
+        {
+          "need_id": "potty",
+          "labels": ["Potty break", "Potty break", "Potty break", "Potty break", "Potty break", "Potty break"],
+          "tags": ["potty", "outdoor"],
+          "duration_minutes": 5,
+          "min_duration_minutes": 5,
+          "priority": "high",
+          "preferred_times": ["07:00", "10:00", "13:00", "16:00", "19:00", "21:30"],
+          "match_keywords": ["potty", "toilet", "bathroom", "pee"],
+          "max_gap_hours": 4,
+          "why": "A puppy cannot hold it for more than about four hours during the day."
+        },
+        {
+          "need_id": "walk",
+          "labels": ["Morning walk", "Evening walk"],
+          "tags": ["exercise", "outdoor"],
+          "duration_minutes": 15,
+          "min_duration_minutes": 10,
+          "max_duration_minutes": 30,
+          "minutes_per_month_of_age": 5,
+          "priority": "high",
+          "preferred_times": ["08:00", "17:00"],
+          "match_keywords": ["walk", "run", "jog", "hike"],
+          "why": "Five minutes of walking per month of age, twice a day, protects growing joints."
+        },
+        {
+          "need_id": "training",
+          "labels": ["Training session", "Training session"],
+          "tags": ["enrichment", "training"],
+          "duration_minutes": 5,
+          "min_duration_minutes": 5,
+          "priority": "medium",
+          "preferred_times": ["09:00", "18:30"],
+          "match_keywords": ["training", "train", "obedience", "class"],
+          "why": "Short, frequent training sessions fit a puppy's attention span."
+        },
+        {
+          "need_id": "play",
+          "labels": ["Play and socialization"],
+          "tags": ["enrichment"],
+          "duration_minutes": 15,
+          "min_duration_minutes": 10,
+          "priority": "medium",
+          "preferred_times": ["15:00"],
+          "match_keywords": ["play", "fetch", "tug", "socialization", "game"],
+          "why": "Play builds confidence and burns energy between naps."
+        },
+        {
+          "need_id": "grooming",
+          "labels": ["Brushing and handling practice"],
+          "tags": ["grooming"],
+          "duration_minutes": 5,
+          "min_duration_minutes": 5,
+          "priority": "low",
+          "preferred_times": ["20:00"],
+          "match_keywords": ["brush", "groom", "bath", "nail"],
+          "why": "Gentle handling now makes grooming and vet visits easier later."
+        }
+      ],
+      "advice": [
+        "Puppies sleep a lot. Leave quiet nap time between activities."
+      ]
+    },
+    {
+      "id": "routine:dog-adult",
+      "title": "Daily routine for an adult dog",
+      "species": ["dog"],
+      "life_stages": ["adult"],
+      "summary": "An adult dog does well with two meals, two proper walks, fresh water, some play or training, and a quick brush. Most healthy adult dogs need thirty to sixty minutes of walking a day.",
+      "care_needs": [
+        {
+          "need_id": "walk",
+          "labels": ["Morning walk", "Evening walk"],
+          "tags": ["exercise", "outdoor"],
+          "duration_minutes": 30,
+          "min_duration_minutes": 15,
+          "max_duration_minutes": 60,
+          "priority": "high",
+          "preferred_times": ["07:00", "17:00"],
+          "match_keywords": ["walk", "run", "jog", "hike"],
+          "why": "Two walks a day cover exercise and toilet needs."
+        },
+        {
+          "need_id": "meal",
+          "labels": ["Breakfast", "Dinner"],
+          "tags": ["meal"],
+          "duration_minutes": 10,
+          "min_duration_minutes": 10,
+          "priority": "high",
+          "preferred_times": ["07:30", "18:00"],
+          "match_keywords": ["breakfast", "lunch", "dinner", "meal", "feed", "food"],
+          "why": "Adult dogs eat two measured meals a day."
+        },
+        {
+          "need_id": "water",
+          "labels": ["Fresh water and bowl wash"],
+          "tags": ["hygiene", "water"],
+          "duration_minutes": 5,
+          "min_duration_minutes": 5,
+          "priority": "medium",
+          "preferred_times": ["08:00"],
+          "match_keywords": ["water", "bowl"],
+          "why": "Clean water every day prevents stomach upsets."
+        },
+        {
+          "need_id": "play",
+          "labels": ["Play or training"],
+          "tags": ["enrichment"],
+          "duration_minutes": 15,
+          "min_duration_minutes": 10,
+          "priority": "medium",
+          "preferred_times": ["19:00"],
+          "match_keywords": ["play", "fetch", "tug", "training", "train", "game"],
+          "why": "Mental exercise matters as much as physical exercise."
+        },
+        {
+          "need_id": "grooming",
+          "labels": ["Brush coat"],
+          "tags": ["grooming"],
+          "duration_minutes": 10,
+          "min_duration_minutes": 5,
+          "priority": "low",
+          "preferred_times": ["20:00"],
+          "match_keywords": ["brush", "groom", "bath", "nail"],
+          "why": "A quick brush keeps the coat clean and lets you spot skin problems early."
+        }
+      ],
+      "advice": []
+    },
+    {
+      "id": "routine:dog-senior",
+      "title": "Daily routine for a senior dog",
+      "species": ["dog"],
+      "life_stages": ["senior"],
+      "summary": "A senior dog, eight years or older, prefers several short gentle walks over one long one, steady meal times, and a daily check for stiffness, lumps, or changes in appetite.",
+      "care_needs": [
+        {
+          "need_id": "meal",
+          "labels": ["Breakfast", "Dinner"],
+          "tags": ["meal"],
+          "duration_minutes": 10,
+          "min_duration_minutes": 10,
+          "priority": "high",
+          "preferred_times": ["07:30", "18:00"],
+          "match_keywords": ["breakfast", "lunch", "dinner", "meal", "feed", "food"],
+          "why": "Steady meal times help an older dog's digestion."
+        },
+        {
+          "need_id": "walk",
+          "labels": ["Morning gentle walk", "Midday gentle walk", "Evening gentle walk"],
+          "tags": ["exercise", "outdoor"],
+          "duration_minutes": 15,
+          "min_duration_minutes": 10,
+          "max_duration_minutes": 20,
+          "priority": "high",
+          "preferred_times": ["08:00", "13:00", "17:00"],
+          "match_keywords": ["walk", "run", "jog", "hike"],
+          "why": "Several short walks are easier on old joints than one long walk."
+        },
+        {
+          "need_id": "water",
+          "labels": ["Fresh water and bowl wash"],
+          "tags": ["hygiene", "water"],
+          "duration_minutes": 5,
+          "min_duration_minutes": 5,
+          "priority": "medium",
+          "preferred_times": ["08:30"],
+          "match_keywords": ["water", "bowl"],
+          "why": "Older dogs dehydrate more easily."
+        },
+        {
+          "need_id": "health-check",
+          "labels": ["Mobility and comfort check"],
+          "tags": ["health"],
+          "duration_minutes": 5,
+          "min_duration_minutes": 5,
+          "priority": "medium",
+          "preferred_times": ["19:00"],
+          "match_keywords": ["check", "massage", "comfort"],
+          "why": "A daily look for stiffness or lumps catches problems early."
+        },
+        {
+          "need_id": "play",
+          "labels": ["Sniff and puzzle game"],
+          "tags": ["enrichment"],
+          "duration_minutes": 10,
+          "min_duration_minutes": 5,
+          "priority": "low",
+          "preferred_times": ["15:00"],
+          "match_keywords": ["play", "puzzle", "sniff", "game"],
+          "why": "Low-impact games keep an older mind active."
+        },
+        {
+          "need_id": "grooming",
+          "labels": ["Gentle brushing"],
+          "tags": ["grooming"],
+          "duration_minutes": 10,
+          "min_duration_minutes": 5,
+          "priority": "low",
+          "preferred_times": ["20:00"],
+          "match_keywords": ["brush", "groom", "bath", "nail"],
+          "why": "Older dogs groom themselves less."
+        }
+      ],
+      "advice": [
+        "Senior dogs should see a vet twice a year."
+      ]
+    },
+    {
+      "id": "routine:cat-young",
+      "title": "Daily routine for a kitten",
+      "species": ["cat"],
+      "life_stages": ["young"],
+      "summary": "A kitten under twelve months needs three small meals, several bursts of play, a clean litter box, and gentle handling every day so it grows into a relaxed adult cat.",
+      "care_needs": [
+        {
+          "need_id": "litter",
+          "labels": ["Scoop litter box", "Scoop litter box"],
+          "tags": ["hygiene", "litter"],
+          "duration_minutes": 5,
+          "min_duration_minutes": 5,
+          "priority": "high",
+          "preferred_times": ["07:00", "19:00"],
+          "match_keywords": ["litter", "scoop"],
+          "why": "Kittens use the box often and avoid a dirty one."
+        },
+        {
+          "need_id": "meal",
+          "labels": ["Breakfast", "Lunch", "Dinner"],
+          "tags": ["meal"],
+          "duration_minutes": 5,
+          "min_duration_minutes": 5,
+          "priority": "high",
+          "preferred_times": ["07:30", "12:30", "18:00"],
+          "match_keywords": ["breakfast", "lunch", "dinner", "meal", "feed", "food"],
+          "why": "Kittens need three small meals a day."
+        },
+        {
+          "need_id": "play",
+          "labels": ["Morning play session", "Afternoon play session", "Evening play session"],
+          "tags": ["exercise", "enrichment"],
+          "duration_minutes": 15,
+          "min_duration_minutes": 10,
+          "priority": "medium",
+          "preferred_times": ["08:00", "16:00", "20:00"],
+          "match_keywords": ["play", "toy", "wand", "game"],
+          "why": "Short hunts with a wand toy burn off kitten energy."
+        },
+        {
+          "need_id": "water",
+          "labels": ["Fresh water"],
+          "tags": ["hygiene", "water"],
+          "duration_minutes": 5,
+          "min_duration_minutes": 5,
+          "priority": "medium",
+          "preferred_times": ["17:30"],
+          "match_keywords": ["water", "bowl", "fountain"],
+          "why": "Cats drink more when the water is fresh."
+        },
+        {
+          "need_id": "handling",
+          "labels": ["Gentle handling and brushing"],
+          "tags": ["grooming"],
+          "duration_minutes": 10,
+          "min_duration_minutes": 5,
+          "priority": "low",
+          "preferred_times": ["21:00"],
+          "match_keywords": ["brush", "groom", "handling", "nail"],
+          "why": "Handling paws, ears and mouth now makes vet visits easier later."
+        }
+      ],
+      "advice": []
+    },
+    {
+      "id": "routine:cat-adult",
+      "title": "Daily routine for an adult cat",
+      "species": ["cat"],
+      "life_stages": ["adult"],
+      "summary": "An adult cat needs two measured meals, two play sessions that mimic hunting, a scooped litter box, fresh water, and a quick brush.",
+      "care_needs": [
+        {
+          "need_id": "litter",
+          "labels": ["Scoop litter box"],
+          "tags": ["hygiene", "litter"],
+          "duration_minutes": 5,
+          "min_duration_minutes": 5,
+          "priority": "high",
+          "preferred_times": ["07:00"],
+          "match_keywords": ["litter", "scoop"],
+          "why": "A box scooped every day prevents accidents elsewhere."
+        },
+        {
+          "need_id": "meal",
+          "labels": ["Breakfast", "Dinner"],
+          "tags": ["meal"],
+          "duration_minutes": 5,
+          "min_duration_minutes": 5,
+          "priority": "high",
+          "preferred_times": ["07:30", "18:00"],
+          "match_keywords": ["breakfast", "lunch", "dinner", "meal", "feed", "food"],
+          "why": "Two measured meals keep an indoor cat at a healthy weight."
+        },
+        {
+          "need_id": "water",
+          "labels": ["Fresh water"],
+          "tags": ["hygiene", "water"],
+          "duration_minutes": 5,
+          "min_duration_minutes": 5,
+          "priority": "medium",
+          "preferred_times": ["07:45"],
+          "match_keywords": ["water", "bowl", "fountain"],
+          "why": "Cats drink more when the water is fresh."
+        },
+        {
+          "need_id": "play",
+          "labels": ["Morning play session", "Evening play session"],
+          "tags": ["exercise", "enrichment"],
+          "duration_minutes": 15,
+          "min_duration_minutes": 10,
+          "priority": "medium",
+          "preferred_times": ["08:00", "19:00"],
+          "match_keywords": ["play", "toy", "wand", "game"],
+          "why": "Play that mimics hunting keeps an indoor cat fit and calm."
+        },
+        {
+          "need_id": "grooming",
+          "labels": ["Brush coat"],
+          "tags": ["grooming"],
+          "duration_minutes": 10,
+          "min_duration_minutes": 5,
+          "priority": "low",
+          "preferred_times": ["20:00"],
+          "match_keywords": ["brush", "groom", "nail"],
+          "why": "Brushing cuts down on hairballs."
+        }
+      ],
+      "advice": []
+    },
+    {
+      "id": "routine:cat-senior",
+      "title": "Daily routine for a senior cat",
+      "species": ["cat"],
+      "life_stages": ["senior"],
+      "summary": "A senior cat, eleven years or older, does better on three small meals, gentle play, a litter box scooped twice a day, and help with grooming.",
+      "care_needs": [
+        {
+          "need_id": "litter",
+          "labels": ["Scoop litter box", "Scoop litter box"],
+          "tags": ["hygiene", "litter"],
+          "duration_minutes": 5,
+          "min_duration_minutes": 5,
+          "priority": "high",
+          "preferred_times": ["07:00", "19:00"],
+          "match_keywords": ["litter", "scoop"],
+          "why": "Changes in litter habits are an early sign of illness in older cats."
+        },
+        {
+          "need_id": "meal",
+          "labels": ["Breakfast", "Lunch", "Dinner"],
+          "tags": ["meal"],
+          "duration_minutes": 5,
+          "min_duration_minutes": 5,
+          "priority": "high",
+          "preferred_times": ["07:30", "12:30", "18:00"],
+          "match_keywords": ["breakfast", "lunch", "dinner", "meal", "feed", "food"],
+          "why": "Smaller, more frequent meals are easier for an older cat to digest."
+        },
+        {
+          "need_id": "water",
+          "labels": ["Fresh water"],
+          "tags": ["hygiene", "water"],
+          "duration_minutes": 5,
+          "min_duration_minutes": 5,
+          "priority": "medium",
+          "preferred_times": ["07:45"],
+          "match_keywords": ["water", "bowl", "fountain"],
+          "why": "Older cats are prone to dehydration."
+        },
+        {
+          "need_id": "play",
+          "labels": ["Gentle play session"],
+          "tags": ["exercise", "enrichment"],
+          "duration_minutes": 10,
+          "min_duration_minutes": 5,
+          "max_duration_minutes": 15,
+          "priority": "medium",
+          "preferred_times": ["17:00"],
+          "match_keywords": ["play", "toy", "wand", "game"],
+          "why": "Gentle play keeps old joints moving."
+        },
+        {
+          "need_id": "grooming",
+          "labels": ["Brush coat"],
+          "tags": ["grooming"],
+          "duration_minutes": 10,
+          "min_duration_minutes": 5,
+          "priority": "medium",
+          "preferred_times": ["20:00"],
+          "match_keywords": ["brush", "groom", "nail"],
+          "why": "Older cats groom themselves less and mat easily."
+        },
+        {
+          "need_id": "health-check",
+          "labels": ["Comfort and appetite check"],
+          "tags": ["health"],
+          "duration_minutes": 5,
+          "min_duration_minutes": 5,
+          "priority": "low",
+          "preferred_times": ["09:00"],
+          "match_keywords": ["check", "comfort"],
+          "why": "Noting appetite and mobility each day helps a vet spot trends."
+        }
+      ],
+      "advice": [
+        "Senior cats should see a vet twice a year."
+      ]
+    },
+    {
+      "id": "routine:rabbit-any",
+      "title": "Daily routine for a pet rabbit",
+      "species": ["rabbit"],
+      "life_stages": ["young", "adult", "senior"],
+      "summary": "A pet rabbit needs unlimited hay and fresh water, a serving of leafy greens, exercise time outside its enclosure, a spot-cleaned litter tray, and a quick health check.",
+      "care_needs": [
+        {
+          "need_id": "hay",
+          "labels": ["Morning hay and water", "Evening hay and water"],
+          "tags": ["meal", "water"],
+          "duration_minutes": 5,
+          "min_duration_minutes": 5,
+          "priority": "high",
+          "preferred_times": ["07:30", "18:30"],
+          "match_keywords": ["hay", "water", "pellet"],
+          "why": "Hay should make up most of a rabbit's diet and must never run out."
+        },
+        {
+          "need_id": "greens",
+          "labels": ["Fresh leafy greens"],
+          "tags": ["meal"],
+          "duration_minutes": 10,
+          "min_duration_minutes": 5,
+          "priority": "high",
+          "preferred_times": ["18:00"],
+          "match_keywords": ["greens", "vegetable", "salad", "feed", "food"],
+          "why": "A daily serving of leafy greens adds water and nutrients."
+        },
+        {
+          "need_id": "exercise",
+          "labels": ["Morning exercise time", "Evening exercise time"],
+          "tags": ["exercise"],
+          "duration_minutes": 30,
+          "min_duration_minutes": 20,
+          "priority": "medium",
+          "preferred_times": ["08:00", "19:00"],
+          "match_keywords": ["exercise", "run", "play", "free roam"],
+          "why": "Rabbits need room to run and are most active at dawn and dusk."
+        },
+        {
+          "need_id": "litter",
+          "labels": ["Spot-clean litter tray"],
+          "tags": ["hygiene", "litter"],
+          "duration_minutes": 5,
+          "min_duration_minutes": 5,
+          "priority": "medium",
+          "preferred_times": ["07:45"],
+          "match_keywords": ["litter", "clean", "tray", "cage"],
+          "why": "A clean tray keeps a rabbit's feet and lungs healthy."
+        },
+        {
+          "need_id": "grooming",
+          "labels": ["Grooming and health check"],
+          "tags": ["grooming", "health"],
+          "duration_minutes": 10,
+          "min_duration_minutes": 5,
+          "priority": "low",
+          "preferred_times": ["20:00"],
+          "match_keywords": ["brush", "groom", "check", "nail"],
+          "why": "Rabbits hide illness, so a daily look at eating and droppings matters."
+        }
+      ],
+      "advice": [
+        "A rabbit that stops eating for twelve hours needs a vet the same day."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "source": "health",
+  "description": "How common health conditions change a pet's daily routine. General guidance written for this project, not veterinary advice.",
+  "guides": [
+    {
+      "id": "health:arthritis",
+      "title": "Arthritis and stiff joints",
+      "species": ["dog", "cat", "rabbit"],
+      "keywords": ["arthritis", "arthritic", "stiff", "stiffness", "joint", "joints", "limp", "hip"],
+      "summary": "A pet with arthritis still needs to move every day, but in short gentle sessions on soft ground. Long walks and rough play make sore joints worse.",
+      "adjustments": [
+        {
+          "type": "cap_duration",
+          "applies_to_tag": "exercise",
+          "max_minutes": 15,
+          "explanation": "exercise is capped at 15 minutes per session"
+        },
+        {
+          "type": "add_need",
+          "need": {
+            "need_id": "joint-care",
+            "labels": ["Joint comfort check and gentle massage"],
+            "tags": ["health"],
+            "duration_minutes": 5,
+            "min_duration_minutes": 5,
+            "priority": "low",
+            "preferred_times": ["20:30"],
+            "match_keywords": ["massage", "joint"],
+            "why": "A daily check shows whether the stiffness is getting better or worse."
+          }
+        }
+      ],
+      "advice": [
+        "Ask your vet about pain relief for arthritis. Never give a pet human painkillers."
+      ]
+    },
+    {
+      "id": "health:overweight",
+      "title": "Overweight pets and weight loss",
+      "species": ["dog", "cat", "rabbit"],
+      "keywords": ["overweight", "obese", "obesity", "chubby", "weight", "fat", "slim"],
+      "summary": "An overweight pet needs measured meals and one extra activity session a day. Weight should come off slowly.",
+      "adjustments": [
+        {
+          "type": "add_need",
+          "need": {
+            "need_id": "extra-activity",
+            "labels": ["Extra activity session"],
+            "tags": ["exercise"],
+            "duration_minutes": 15,
+            "min_duration_minutes": 10,
+            "priority": "medium",
+            "preferred_times": ["12:00"],
+            "match_keywords": ["extra activity"],
+            "why": "One more activity session a day helps weight come off slowly and safely."
+          }
+        }
+      ],
+      "advice": [
+        "Measure every meal with a scoop or scale, and keep treats small."
+      ]
+    },
+    {
+      "id": "health:post-surgery",
+      "title": "Recovering from surgery",
+      "species": ["dog", "cat", "rabbit"],
+      "keywords": ["surgery", "operation", "spay", "spayed", "neuter", "neutered", "stitches", "incision", "recovering", "recovery", "cone"],
+      "summary": "After surgery a pet needs rest. Walks, running and play stop until the vet clears them, and the incision is checked twice a day.",
+      "adjustments": [
+        {
+          "type": "remove_needs",
+          "applies_to_tag": "exercise",
+          "explanation": "walks, exercise and active play are removed until the vet clears them"
+        },
+        {
+          "type": "add_need",
+          "species": ["dog"],
+          "need": {
+            "need_id": "potty",
+            "labels": ["Leash-only potty break", "Leash-only potty break", "Leash-only potty break", "Leash-only potty break"],
+            "tags": ["potty", "outdoor"],
+            "duration_minutes": 5,
+            "min_duration_minutes": 5,
+            "priority": "high",
+            "preferred_times": ["07:00", "12:00", "17:00", "21:30"],
+            "match_keywords": ["potty", "toilet", "bathroom", "pee"],
+            "why": "A recovering dog still needs short toilet trips on a leash."
+          }
+        },
+        {
+          "type": "add_need",
+          "need": {
+            "need_id": "incision-check",
+            "labels": ["Check the incision", "Check the incision"],
+            "tags": ["health"],
+            "duration_minutes": 5,
+            "min_duration_minutes": 5,
+            "priority": "high",
+            "preferred_times": ["08:15", "20:15"],
+            "match_keywords": ["incision", "stitches", "wound"],
+            "why": "Redness, swelling or discharge needs a call to the vet."
+          }
+        },
+        {
+          "type": "add_need",
+          "need": {
+            "need_id": "quiet-enrichment",
+            "labels": ["Quiet food puzzle"],
+            "tags": ["enrichment"],
+            "duration_minutes": 10,
+            "min_duration_minutes": 5,
+            "priority": "low",
+            "preferred_times": ["15:30"],
+            "match_keywords": ["puzzle", "lick mat"],
+            "why": "A food puzzle keeps a resting pet busy without movement."
+          }
+        }
+      ],
+      "advice": [
+        "No running, jumping or rough play until your vet says the incision has healed."
+      ]
+    },
+    {
+      "id": "health:diabetes",
+      "title": "Diabetes and insulin",
+      "species": ["dog", "cat"],
+      "keywords": ["diabetes", "diabetic", "insulin", "glucose"],
+      "summary": "A diabetic pet eats two meals about twelve hours apart, with insulin given right after each meal at the dose the vet prescribed.",
+      "adjustments": [
+        {
+          "type": "set_schedule",
+          "applies_to_tag": "meal",
+          "labels": ["Breakfast", "Dinner"],
+          "preferred_times": ["07:00", "19:00"],
+          "fixed_time": true,
+          "explanation": "meals move to 07:00 and 19:00, twelve hours apart, and are not moved"
+        },
+        {
+          "type": "add_need",
+          "need": {
+            "need_id": "insulin",
+            "labels": ["Insulin after breakfast (vet-prescribed dose)", "Insulin after dinner (vet-prescribed dose)"],
+            "tags": ["medication"],
+            "duration_minutes": 5,
+            "min_duration_minutes": 5,
+            "priority": "high",
+            "preferred_times": ["07:15", "19:15"],
+            "fixed_time": true,
+            "match_keywords": ["insulin", "injection"],
+            "why": "Insulin goes right after a full meal, at the same times every day."
+          }
+        }
+      ],
+      "advice": [
+        "PawPal+ never sets or changes a dose. Give exactly what your vet prescribed, and call your vet if a meal is skipped."
+      ]
+    },
+    {
+      "id": "health:anxiety",
+      "title": "Anxiety and stress when left alone",
+      "species": ["dog", "cat", "rabbit"],
+      "keywords": ["anxious", "anxiety", "separation", "nervous", "stressed", "scared", "destructive"],
+      "summary": "An anxious pet copes better with a predictable routine and a calm activity, like a food puzzle or lick mat, before the house goes quiet.",
+      "adjustments": [
+        {
+          "type": "add_need",
+          "need": {
+            "need_id": "calm-enrichment",
+            "labels": ["Calm enrichment (food puzzle or lick mat)"],
+            "tags": ["enrichment"],
+            "duration_minutes": 15,
+            "min_duration_minutes": 10,
+            "priority": "medium",
+            "preferred_times": ["08:30"],
+            "match_keywords": ["puzzle", "lick mat", "calm"],
+            "why": "A calm activity before alone time lowers stress."
+          }
+        }
+      ],
+      "advice": [
+        "Keep departures and arrivals low-key, and keep the daily routine at the same times."
+      ]
+    },
+    {
+      "id": "health:dental",
+      "title": "Dental care",
+      "species": ["dog", "cat"],
+      "keywords": ["teeth", "tooth", "dental", "breath", "tartar", "gums", "plaque"],
+      "summary": "Daily tooth brushing with pet toothpaste slows tartar and gum disease.",
+      "adjustments": [
+        {
+          "type": "add_need",
+          "need": {
+            "need_id": "tooth-brushing",
+            "labels": ["Tooth brushing"],
+            "tags": ["health"],
+            "duration_minutes": 5,
+            "min_duration_minutes": 5,
+            "priority": "medium",
+            "preferred_times": ["20:45"],
+            "match_keywords": ["tooth", "teeth", "dental"],
+            "why": "Daily brushing is the most effective home dental care."
+          }
+        }
+      ],
+      "advice": [
+        "Use toothpaste made for pets. Human toothpaste is not safe for them."
+      ]
+    },
+    {
+      "id": "health:kidney",
+      "title": "Kidney disease",
+      "species": ["dog", "cat"],
+      "keywords": ["kidney", "kidneys", "renal", "ckd"],
+      "summary": "A pet with kidney disease needs constant access to fresh water and the prescription diet the vet recommended.",
+      "adjustments": [
+        {
+          "type": "set_priority",
+          "applies_to_tag": "water",
+          "priority": "high",
+          "explanation": "fresh water becomes a high-priority task"
+        },
+        {
+          "type": "add_need",
+          "need": {
+            "need_id": "second-water",
+            "labels": ["Second fresh water refill"],
+            "tags": ["hygiene", "water"],
+            "duration_minutes": 5,
+            "min_duration_minutes": 5,
+            "priority": "high",
+            "preferred_times": ["16:30"],
+            "match_keywords": ["refill"],
+            "why": "Pets with kidney disease must never run out of water."
+          }
+        }
+      ],
+      "advice": [
+        "Feed only the kidney diet your vet recommended, and report changes in thirst or appetite."
+      ]
+    }
+  ]
+}

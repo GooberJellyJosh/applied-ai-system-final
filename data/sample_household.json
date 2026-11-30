@@ -1,0 +1,60 @@
+{
+  "name": "Jordan",
+  "available_minutes": 150,
+  "pets": [
+    {
+      "name": "Mochi",
+      "species": "dog",
+      "age": 3,
+      "tasks": [
+        {
+          "description": "Morning walk",
+          "time": "07:30",
+          "duration_minutes": 30,
+          "priority": "high",
+          "frequency": "daily",
+          "due_date": "2026-11-30",
+          "completed": false,
+          "pet_name": "Mochi"
+        },
+        {
+          "description": "Breakfast",
+          "time": "08:00",
+          "duration_minutes": 10,
+          "priority": "high",
+          "frequency": "daily",
+          "due_date": "2026-11-30",
+          "completed": false,
+          "pet_name": "Mochi"
+        }
+      ]
+    },
+    {
+      "name": "Luna",
+      "species": "cat",
+      "age": 12,
+      "tasks": [
+        {
+          "description": "Thyroid pill",
+          "time": "07:45",
+          "duration_minutes": 5,
+          "priority": "high",
+          "frequency": "daily",
+          "due_date": "2026-11-30",
+          "completed": false,
+          "pet_name": "Luna"
+        },
+        {
+          "description": "Evening play session",
+          "time": "18:00",
+          "duration_minutes": 20,
+          "priority": "medium",
+          "frequency": "daily",
+          "due_date": "2026-11-30",
+          "completed": false,
+          "pet_name": "Luna"
+        }
+      ]
+    }
+  ]
+}
