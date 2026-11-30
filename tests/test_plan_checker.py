@@ -158,6 +158,15 @@ def test_confidence_is_capped_when_the_age_was_assumed(guides_only_knowledge_bas
     assert confidence.level == "medium"
 
 
+def test_assumed_age_does_not_matter_when_the_guide_covers_every_life_stage(guides_only_knowledge_base):
+    # There is one rabbit guide for all ages, so a missing age changes nothing.
+    parsed, spec, toolbox = draft("plan for my bunny, I have 3 hours", guides_only_knowledge_base)
+    daily_plan = toolbox.build_daily_plan()
+    confidence = score_confidence(parsed, spec, run_checks(spec, toolbox, daily_plan), toolbox, daily_plan, 0)
+    assert parsed.life_stage_was_assumed and not spec.age_was_assumed
+    assert confidence.level == "high"
+
+
 def test_confidence_is_capped_when_several_pets_were_named(guides_only_knowledge_base):
     parsed, spec, toolbox = draft("plan for my 3 year old dog and my cat, 3 hours", guides_only_knowledge_base)
     daily_plan = toolbox.build_daily_plan()

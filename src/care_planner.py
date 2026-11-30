@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 from datetime import date
 
 from src.knowledge_base import HEALTH, HOUSEHOLD, ROUTINE, SITUATION, CareNeed, KnowledgeBase, parse_care_need
-from src.request_parser import YOUNG, ParsedRequest
+from src.request_parser import ALL_LIFE_STAGES, YOUNG, ParsedRequest
 from src.retriever import RetrievalHit, stem
 
 # Care time used when the request gives none and there is no saved household.
@@ -77,6 +77,7 @@ class CarePlanSpec:
     care_minutes: int
     care_minutes_was_assumed: bool
     care_minutes_source: str = "request"  # "request", "household" or "default"
+    age_was_assumed: bool = False  # True when no age was given and the routine depends on age
     needs: list[CareNeed] = field(default_factory=list)
     blocked_windows: list[BlockedWindow] = field(default_factory=list)
     advice: list[tuple[str, str]] = field(default_factory=list)  # (advice text, source id)
@@ -241,6 +242,9 @@ def build_care_plan_spec(
         # Copies, so that adjusting this plan never changes the knowledge base.
         needs=copy.deepcopy(routine_guide.care_needs),
     )
+    # A guide written for every life stage, like the rabbit guide, gives the same plan at any age.
+    guide_depends_on_age = len(routine_guide.life_stages) < len(ALL_LIFE_STAGES)
+    spec.age_was_assumed = parsed.life_stage_was_assumed and guide_depends_on_age
 
     # --- Record the routine guide and the saved pet as sources.
     routine_similarity, routine_terms = _similarity_of(routine_guide.doc_id, hits)

@@ -598,7 +598,7 @@ class CareAdvisor:
     ) -> None:
         """Gather everything the owner should be told about the limits of this plan."""
         response.warnings.extend(parsed.warnings)
-        if parsed.life_stage_was_assumed:
+        if spec.age_was_assumed:
             response.warnings.append(
                 f"You did not give an age, so I planned for an adult {spec.species}. Tell me the age for a better plan."
             )

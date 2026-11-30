@@ -22,6 +22,7 @@ from src.retriever import remove_negated_words
 YOUNG = "young"
 ADULT = "adult"
 SENIOR = "senior"
+ALL_LIFE_STAGES = (YOUNG, ADULT, SENIOR)
 
 # Age limits in months: below the first number a pet is young, at or above the second it is senior.
 LIFE_STAGE_LIMITS_MONTHS = {

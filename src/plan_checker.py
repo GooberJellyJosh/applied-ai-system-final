@@ -363,7 +363,7 @@ def score_confidence(
     """Score how much the owner should trust this plan."""
     # --- How well the request was understood.
     request_understanding = 1.0
-    if parsed.life_stage_was_assumed:
+    if spec.age_was_assumed:
         request_understanding -= 0.35
     if spec.care_minutes_was_assumed:
         request_understanding -= 0.15
@@ -394,7 +394,7 @@ def score_confidence(
     if parsed.mentions_several_pets:
         value = min(value, CAP_WHEN_SEVERAL_PETS)
         caps_applied.append("only one of several pets was planned")
-    if parsed.life_stage_was_assumed:
+    if spec.age_was_assumed:
         value = min(value, CAP_WHEN_AGE_WAS_ASSUMED)
         caps_applied.append("the pet's age was assumed")
 
