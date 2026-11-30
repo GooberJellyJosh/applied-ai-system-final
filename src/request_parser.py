@@ -98,6 +98,7 @@ class ParsedRequest:
     owner_away_window: tuple[str, str] | None = None  # ("09:00", "17:00")
     unsupported_species: str | None = None
     saved_pet: Pet | None = None
+    mentions_several_pets: bool = False  # only the first pet is planned for
     evidence: dict[str, str] = field(default_factory=dict)  # fact -> the wording behind it
     warnings: list[str] = field(default_factory=list)
 
@@ -302,6 +303,7 @@ def parse_request(request_text: str, today: date, household_owner: Owner | None 
         parsed.species = parsed.saved_pet.species
         parsed.evidence["pet"] = f"{parsed.saved_pet.name} is one of your saved pets"
         if len(saved_pets) > 1:
+            parsed.mentions_several_pets = True
             other_names = ", ".join(pet.name for pet in saved_pets[1:])
             parsed.warnings.append(
                 f"You mentioned more than one pet. I planned for {parsed.pet_name} only; ask separately for {other_names}."
@@ -312,6 +314,7 @@ def parse_request(request_text: str, today: date, household_owner: Owner | None 
         parsed.evidence["pet"] = f'you said "{species_wording}"'
         other_species = sorted({species for _, species, _ in species_mentions} - {parsed.species})
         if other_species:
+            parsed.mentions_several_pets = True
             parsed.warnings.append(
                 f"You mentioned more than one kind of pet. I planned for the {parsed.species} only; "
                 f"ask separately for the {' and the '.join(other_species)}."

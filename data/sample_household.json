@@ -36,7 +36,7 @@
       "tasks": [
         {
           "description": "Thyroid pill",
-          "time": "07:45",
+          "time": "07:15",
           "duration_minutes": 5,
           "priority": "high",
           "frequency": "daily",

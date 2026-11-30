@@ -76,6 +76,7 @@ class CarePlanSpec:
     plan_date: date
     care_minutes: int
     care_minutes_was_assumed: bool
+    care_minutes_source: str = "request"  # "request", "household" or "default"
     needs: list[CareNeed] = field(default_factory=list)
     blocked_windows: list[BlockedWindow] = field(default_factory=list)
     advice: list[tuple[str, str]] = field(default_factory=list)  # (advice text, source id)
@@ -222,11 +223,11 @@ def build_care_plan_spec(
     # --- Care time: the request first, then the saved household, then a default.
     household_owner = knowledge_base.household_owner
     if parsed.care_minutes is not None:
-        care_minutes, care_minutes_was_assumed = parsed.care_minutes, False
+        care_minutes, care_minutes_source = parsed.care_minutes, "request"
     elif household_owner is not None:
-        care_minutes, care_minutes_was_assumed = household_owner.available_minutes, True
+        care_minutes, care_minutes_source = household_owner.available_minutes, "household"
     else:
-        care_minutes, care_minutes_was_assumed = DEFAULT_CARE_MINUTES, True
+        care_minutes, care_minutes_source = DEFAULT_CARE_MINUTES, "default"
 
     spec = CarePlanSpec(
         pet_name=parsed.pet_name or f"Your {parsed.species}",
@@ -235,7 +236,8 @@ def build_care_plan_spec(
         age_months=parsed.age_months,
         plan_date=parsed.plan_date,
         care_minutes=care_minutes,
-        care_minutes_was_assumed=care_minutes_was_assumed,
+        care_minutes_was_assumed=care_minutes_source != "request",
+        care_minutes_source=care_minutes_source,
         # Copies, so that adjusting this plan never changes the knowledge base.
         needs=copy.deepcopy(routine_guide.care_needs),
     )
