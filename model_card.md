@@ -71,8 +71,8 @@ arithmetic, and the wording comes from templates.
 - **Evaluation cases:** 39 requests with expected results in
   `data/evaluation_cases.json`.
 
-I wrote all of the guides from general pet care knowledge. No vet reviewed them. None of
-the data comes from real owners or real pets.
+All of the guides were written for this project from general pet care knowledge. No vet
+reviewed them. None of the data comes from real owners or real pets.
 
 ---
 
@@ -100,9 +100,9 @@ the data comes from real owners or real pets.
   does not, because negation only reaches the next two words.
 - **One pet per request.** "Plan for my dog and my cat" plans the dog and warns about
   the cat.
-- **The guides are my assumptions.** I decided that an adult dog gets two 30-minute
-  walks and that breakfast is at 07:30. A working breed and a toy breed get the same
-  plan, because the guides know species and age but not breed or size.
+- **The guides are assumptions, not veterinary fact.** They say that an adult dog gets
+  two 30-minute walks and that breakfast is at 07:30. A working breed and a toy breed
+  get the same plan, because the guides know species and age but not breed or size.
 - **It assumes one kind of household.** Tasks only go between 06:30 and 22:00, and the
   default workday is 09:00 to 17:00. Someone who works nights is planned as if they were
   awake all day. It also assumes one person with one block of care time, so it cannot
@@ -190,8 +190,25 @@ The recorded outputs are in [assets/sample_runs/](assets/sample_runs/).
 
 ## 10. My collaboration with AI
 
-<!-- To be completed before submission: how I worked with AI on this project, one
-suggestion I accepted, and one I rejected or changed, with the reason. -->
+**How I used AI.** I built this project with an AI coding assistant. I chose the base
+project, set the rules for the code (descriptive variable names and comments
+throughout), and approved the plan before any code was written. The assistant proposed
+the design and assisted with writing the code, the tests, the care guides, and the
+documentation. It also assisted with running the tests and the evaluation and with
+fixing the problems they found.
+
+**A suggestion I accepted.** The assistant proposed keeping the whole system offline:
+retrieval and planning with the standard library only, and no API key. I agreed, because
+anyone grading the project can then reproduce every output. It worked. A fresh clone
+gives the same plans, the same evaluation numbers, and the same recorded sample runs.
+
+**A suggestion I did not accept.** During planning, the assistant recommended continuing
+with my music recommender project, where I had already done similar work, instead of
+starting over from PawPal+. Nothing about the suggestion was wrong, and it would have
+been less work. I turned it down because PawPal+ was the better fit. A scheduler gives
+an agent something real to plan, check, and revise: time conflicts, blocked hours, and a
+limited amount of care time. A music recommender has no schedule to get wrong, so there
+is much less for a check-and-revise loop to do.
 
 ---
 
@@ -204,7 +221,7 @@ suggestion I accepted, and one I rejected or changed, with the reason. -->
 3. **Handle negation properly.** Track what a negation applies to across a whole clause.
 4. **Add breed and size.** A large working dog and a small lap dog need different
    exercise.
-5. **Have a vet review the guides.** Every number in them is my own estimate.
+5. **Have a vet review the guides.** Every number in them is an estimate.
 6. **Calibrate confidence.** Collect owner ratings of real plans and fit the formula to
    them.
 7. **Support other schedules.** Let the owner set their own waking hours and split care
