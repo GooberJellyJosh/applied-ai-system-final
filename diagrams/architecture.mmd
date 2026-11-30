@@ -1,0 +1,76 @@
+%% PawPal+ Care Advisor system architecture
+%% Paste this file into https://mermaid.live to preview it, or view the copy
+%% embedded in README.md, which GitHub renders automatically.
+flowchart TD
+    owner(["Pet owner types a plain-English request"])
+    interfaces["Command line app: src/main.py<br/>Web app: app.py"]
+
+    subgraph knowledge ["Knowledge base: src/knowledge_base.py"]
+        signs[("emergency_signs.json<br/>emergency and dose wording")]
+        guides[("Care guides in data/care_guides/<br/>7 routine guides, 7 health notes,<br/>3 situation notes")]
+        household[("Saved household<br/>the owner's pets and tasks")]
+    end
+
+    subgraph advisor ["Care advisor agent: src/advisor.py"]
+        guardrail{"1. GUARDRAIL<br/>guardrails.py"}
+        parser["2. PARSE the request<br/>request_parser.py"]
+        retriever["3. RETRIEVE guides (TF-IDF)<br/>retriever.py"]
+        planner["4. PLAN the care needs<br/>care_planner.py"]
+        act["5. ACT: draft the schedule<br/>scheduler_tools.py"]
+        check{"6. CHECK: 9 self-checks<br/>plan_checker.py"}
+        revise["7. REVISE: move, shorten<br/>or drop tasks"]
+        score["8. SCORE confidence 0 to 1<br/>plan_checker.py"]
+        writer["9. WRITE the answer<br/>response_writer.py"]
+        stylecheck{"Checklist rule check<br/>response_writer.py"}
+    end
+
+    scheduler["Original PawPal+ Scheduler<br/>src/pawpal_system.py<br/>conflicts, free slots, daily plan"]
+
+    stopped(["Clear message, no plan:<br/>rejected, emergency or declined"])
+    declined(["Clear message, no plan:<br/>no supported pet in the request"])
+    answer(["Answer: schedule, guides used, confidence,<br/>warnings, advice, optional trace"])
+    approval{"Owner reads the plan<br/>and decides whether to save it"}
+    logfile[("logs/pawpal_advisor.log")]
+
+    subgraph review ["Testing and human review"]
+        unittests["Automated tests<br/>pytest, tests/"]
+        harness["Evaluation harness<br/>src/evaluate.py + data/evaluation_cases.json"]
+        stylereport["Style report<br/>src/style_report.py"]
+        reviewer["Developer reads the report, traces and log,<br/>then edits guides, rules or cases"]
+    end
+
+    owner --> interfaces --> guardrail
+    signs --> guardrail
+    guardrail -- "empty, too long, emergency wording,<br/>or a medication dose question" --> stopped
+    guardrail -- "accepted" --> parser
+    household -- "saved pet's species and age" --> parser
+    parser -- "pet, age, care time, day, away hours" --> retriever
+    guides --> retriever
+    household --> retriever
+    retriever -- "ranked guides with similarity" --> planner
+    planner -- "no pet or no guide for it" --> declined
+    planner -- "care needs, blocked hours, advice,<br/>each tagged with its source guide" --> act
+    household -- "saved tasks to plan around" --> act
+    act -- "tool calls" --> scheduler
+    scheduler -- "slots, conflicts, daily plan" --> act
+    act --> check
+    check -- "a check failed:<br/>revise, up to 3 times" --> revise
+    revise -- "tool calls" --> scheduler
+    revise --> check
+    check -- "checks done" --> score
+    score --> writer
+    writer --> stylecheck
+    stylecheck -- "checklist breaks a rule:<br/>use the standard summary" --> writer
+    stylecheck -- "verified" --> answer
+    answer --> approval
+    approval -- "approved: save the new tasks" --> household
+
+    advisor -. "every request, revision and error is logged" .-> logfile
+    unittests -. "verify each component" .-> advisor
+    harness -. "39 cases: pass/fail, confidence,<br/>consistency, baseline" .-> advisor
+    stylereport -. "measures checklist vs standard" .-> writer
+    harness --> reviewer
+    stylereport --> reviewer
+    logfile --> reviewer
+    answer --> reviewer
+    reviewer -. "improves" .-> knowledge
