@@ -63,6 +63,9 @@ def describe_pet(response: AdvisorResponse) -> str:
     # "puppy" and "kitten" already name the species; other stages need it spelled out.
     kind = stage_name if stage_name in ("puppy", "kitten") else f"{stage_name} {spec.species}"
     description = f"{_age_text(spec.age_months)}{kind}"
+    # A pet with no name is called "Your dog" in the schedule; in a sentence that reads better as "your ... dog".
+    if spec.pet_name.startswith("Your "):
+        return f"your {description}"
     article = "an" if description[0] in "aeiou8" else "a"
     return f"{spec.pet_name}, {article} {description}"
 

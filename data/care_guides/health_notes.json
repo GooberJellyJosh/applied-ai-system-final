@@ -139,7 +139,7 @@
           "type": "add_need",
           "need": {
             "need_id": "insulin",
-            "labels": ["Insulin after breakfast (vet-prescribed dose)", "Insulin after dinner (vet-prescribed dose)"],
+            "labels": ["Insulin after breakfast", "Insulin after dinner"],
             "tags": ["medication"],
             "duration_minutes": 5,
             "min_duration_minutes": 5,
