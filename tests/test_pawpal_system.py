@@ -4,7 +4,7 @@ from datetime import date, timedelta
 
 import pytest
 
-from pawpal_system import Owner, Pet, Scheduler, Task
+from src.pawpal_system import Owner, Pet, Scheduler, Task
 
 DAY = date(2026, 11, 2)
 

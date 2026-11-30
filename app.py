@@ -3,7 +3,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from pawpal_system import Owner, Pet, Scheduler, Task
+from src.pawpal_system import Owner, Pet, Scheduler, Task
 
 DATA_FILE = Path(__file__).with_name("data.json")
 PRIORITY_ICON = {"high": "🔴 high", "medium": "🟡 medium", "low": "🟢 low"}

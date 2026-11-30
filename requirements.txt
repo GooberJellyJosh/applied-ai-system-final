@@ -1,2 +1,4 @@
+# The scheduling core and the care advisor only use the Python standard library.
+# streamlit runs the optional web app, and pytest runs the automated tests.
 streamlit>=1.36
 pytest>=7.0

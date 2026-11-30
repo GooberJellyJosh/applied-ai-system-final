@@ -1,6 +1,6 @@
-"""CLI demo for PawPal+: exercises the logic layer and prints the results."""
+"""The original PawPal+ demo: exercises the scheduling layer and prints the results."""
 
-from pawpal_system import Owner, Pet, Scheduler, Task
+from src.pawpal_system import Owner, Pet, Scheduler, Task
 
 PRIORITY_ICON = {"high": "🔴", "medium": "🟡", "low": "🟢"}
 

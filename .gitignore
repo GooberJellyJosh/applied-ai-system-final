@@ -3,4 +3,6 @@ __pycache__/
 .venv_new/
 .pytest_cache/
 .DS_Store
+# Saved household data and run logs stay on the local machine.
 data.json
+logs/
