@@ -673,7 +673,7 @@ made."
   like "walk" in a note's summary. A note is only applied when one of its trigger
   keywords matched. Downside: a condition described in other words is missed.
 - **The knowledge is in JSON.** What arthritis changes is data in `data/care_guides/`,
-  not code. Downside: I wrote the guides, so they carry my assumptions.
+  not code. Downside: the guides are estimates that no vet has reviewed.
 - **Saved tasks are never changed.** The advisor moves its own tasks around yours. If
   your saved task breaks a guide, it warns you and leaves it alone.
 - **Drop instead of bunch.** A task may move at most four hours, and two meals may not
@@ -799,9 +799,9 @@ hard part. The right answer there is not a clever schedule. It is saying that lu
 a potty break cannot happen, and suggesting a midday visit.
 
 I also learned that unit tests and an evaluation answer different questions. The tests
-told me each part did what I wrote. The evaluation told me the confidence score was
-wrong, which no unit test would have, because the code was doing exactly what I had
-asked of it.
+told me each part did what it was built to do. The evaluation told me the confidence
+score was wrong, which no unit test would have, because the code was doing exactly what
+I had asked of it.
 
 The full reflection is in [model_card.md](model_card.md).
 
